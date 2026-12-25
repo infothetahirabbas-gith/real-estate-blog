@@ -1,0 +1,138 @@
+export interface GlossaryTerm {
+  slug: string;
+  term: string;
+  definition: string;
+  explanation: string;
+  example: string;
+  countryContext: string;
+  related: string[];
+}
+
+export const glossary: GlossaryTerm[] = [
+  {
+    slug: "amortization",
+    term: "Amortization",
+    definition: "The process of repaying a loan through regular payments that cover interest and gradually reduce the principal balance over a set period.",
+    explanation: "In an amortizing mortgage, early payments are mostly interest because the balance is largest, while later payments are mostly principal. The amortization period is the full repayment horizon, which may be longer than the loan term in countries where rates are renegotiated periodically. Extra principal payments can shorten the period and reduce total interest.",
+    example: "Example only: on an illustrative loan of 300,000 repaid over 30 years, the first monthly payment might be mostly interest, while by the final years almost all of each payment reduces principal, even though the payment amount stays similar.",
+    countryContext: "Used globally. In Canada the amortization period and mortgage term are usually different, while in the United States a common fixed-rate mortgage amortizes over its full term. Always check local lender documents.",
+    related: ["mortgage", "equity", "loan-to-value"],
+  },
+  {
+    slug: "appraisal",
+    term: "Appraisal",
+    definition: "A professional estimate of a property's market value, usually prepared by a qualified appraiser or valuer for lending, sale, tax, or legal purposes.",
+    explanation: "An appraiser inspects the property, reviews comparable sales, and adjusts for differences in size, condition, and location. Lenders use the appraisal to decide how much they will lend against the property. An appraisal is an opinion of value at a date, not a guarantee of the price a buyer will pay.",
+    example: "Example only: if a home is under contract for an illustrative 450,000 but appraises at 430,000, the lender may base the loan on 430,000 and the buyer may need extra cash, a price renegotiation, or a contract exit if one is available.",
+    countryContext: "Called an appraisal in the United States and Canada, and often a valuation in the United Kingdom and Australia. Licensing and report standards vary by jurisdiction.",
+    related: ["mortgage", "loan-to-value", "equity"],
+  },
+  {
+    slug: "capital-appreciation",
+    term: "Capital Appreciation",
+    definition: "An increase in the value of a property over time, measured by comparing its current or sale value with its purchase price.",
+    explanation: "Appreciation can result from market growth, improved infrastructure, renovations, or scarcity, and it is only realised in cash when the property is sold or refinanced. It is not guaranteed: values can fall, and selling costs, taxes, interest, and maintenance must be counted before calling the gain a profit.",
+    example: "Example only: a property bought for an illustrative 400,000 and later sold for 460,000 has appreciated by 60,000 before selling costs, taxes, and the expenses of owning it during the holding period.",
+    countryContext: "A global concept, but tax treatment of gains differs sharply between countries and between a main home and an investment property. Check official tax guidance or a qualified adviser.",
+    related: ["equity", "net-rental-yield", "appraisal"],
+  },
+  {
+    slug: "conveyancing",
+    term: "Conveyancing",
+    definition: "The legal process of transferring ownership of property from a seller to a buyer, including title checks, contract preparation, and registration.",
+    explanation: "A conveyancer or solicitor checks the title, searches for charges, planning issues, and other matters affecting the property, prepares or reviews the contract, handles funds, and registers the transfer with the relevant land registry. The exact steps and who may perform them depend on local law.",
+    example: "Example only: during conveyancing on an illustrative purchase, searches might reveal an easement allowing a neighbour access across the garden, which the buyer reviews before deciding to proceed.",
+    countryContext: "The term is common in the United Kingdom, Australia, and parts of Canada. In the United States similar work is often handled through title companies, escrow, and attorneys, varying by state.",
+    related: ["title-deed", "closing-costs", "freehold", "leasehold"],
+  },
+  {
+    slug: "closing-costs",
+    term: "Closing Costs",
+    definition: "The fees, taxes, and charges payable in addition to the purchase price when a property transaction completes.",
+    explanation: "Closing costs can include lender fees, appraisal, legal or conveyancing fees, title insurance, registration charges, property transfer taxes, and prepaid insurance or property taxes. The list and who pays each item vary by country, region, and contract, so buyers should request an itemised estimate early.",
+    example: "Example only: on an illustrative purchase of 400,000, closing costs might total 12,000, meaning the buyer needs the down payment plus 12,000 in additional cash to complete, before moving expenses.",
+    countryContext: "A common term in the United States and Canada. In the United Kingdom buyers more often speak of conveyancing fees and stamp duty, and in Australia of stamp duty and settlement costs.",
+    related: ["escrow", "conveyancing", "stamp-duty"],
+  },
+  {
+    slug: "equity",
+    term: "Equity",
+    definition: "The portion of a property's value that the owner truly owns, calculated as the property value minus any outstanding loan secured against it.",
+    explanation: "Equity grows as the mortgage balance falls and if the property appreciates, and it shrinks if values fall or further borrowing is taken. Homeowners sometimes borrow against equity, but doing so increases debt secured on the home and should be weighed against interest costs and risk.",
+    example: "Example only: a home worth an illustrative 500,000 with a mortgage balance of 320,000 gives the owner 180,000 of equity before any costs of selling.",
+    countryContext: "Used globally in mortgage and property finance. Rules for equity release, home equity loans, and lines of credit differ by country and lender.",
+    related: ["mortgage", "loan-to-value", "capital-appreciation"],
+  },
+  {
+    slug: "escrow",
+    term: "Escrow",
+    definition: "An arrangement where a neutral third party holds money or documents until agreed conditions in a transaction are met.",
+    explanation: "In property purchases, escrow can hold the buyer's deposit and signed documents until closing, protecting both sides. The word also describes lender accounts that collect monthly amounts for property taxes and insurance and pay those bills when due. The escrow holder follows written instructions and releases funds only when conditions are satisfied.",
+    example: "Example only: a buyer places an illustrative 10,000 earnest money deposit into escrow after signing a contract, and it is applied to the purchase at closing or handled according to the contract if the deal falls through.",
+    countryContext: "Common in the United States. In the United Kingdom and Australia, solicitors, conveyancers, and trust accounts perform similar functions under different names and rules.",
+    related: ["closing-costs", "conveyancing", "title-deed"],
+  },
+  {
+    slug: "freehold",
+    term: "Freehold",
+    definition: "Ownership of a property and the land it stands on outright, with no fixed time limit.",
+    explanation: "A freeholder generally controls the building and land and is responsible for maintenance, subject to planning law, covenants, and any estate charges. Most houses in England and Wales are freehold. Freehold is usually simpler than leasehold because there is no lease term running down and no ground rent to a landlord.",
+    example: "Example only: a buyer purchasing an illustrative freehold house owns both the house and its plot, and arranges roof repairs directly rather than paying a freeholder or management company to organise them.",
+    countryContext: "A core tenure concept in the United Kingdom and in Commonwealth legal systems. Scotland has its own property law, and other countries use different terminology for outright ownership.",
+    related: ["leasehold", "title-deed", "conveyancing"],
+  },
+  {
+    slug: "leasehold",
+    term: "Leasehold",
+    definition: "Ownership of the right to occupy and use a property for the term of a lease, while another party owns the land and usually the building structure.",
+    explanation: "Leaseholders, commonly flat owners in England and Wales, may pay ground rent and service charges and must follow lease conditions on alterations, subletting, and use. As the lease shortens, value and mortgageability can suffer and extension can cost more, so the unexpired term is a critical buying check.",
+    example: "Example only: a flat sold with an illustrative 85 years remaining on its lease may concern some lenders, and the buyer might negotiate a lease extension or a price adjustment before proceeding.",
+    countryContext: "Most significant in England and Wales, where leasehold reform continues to change rights. Other countries have related concepts, such as strata title in Australia and condominium ownership in North America.",
+    related: ["freehold", "title-deed", "conveyancing"],
+  },
+  {
+    slug: "loan-to-value",
+    term: "Loan-to-Value",
+    definition: "The size of a loan expressed as a percentage of the property's value, used by lenders to assess risk and pricing.",
+    explanation: "Loan-to-value, or LTV, is calculated by dividing the loan amount by the property value or purchase price, whichever the lender uses, and multiplying by 100. A lower LTV means a larger deposit and usually access to better interest rates, while a high LTV may require mortgage insurance or stricter approval.",
+    example: "Example only: borrowing an illustrative 360,000 to buy a home valued at 450,000 gives an LTV of 80 percent, meaning the buyer contributed a 20 percent deposit before closing costs.",
+    countryContext: "Used by lenders globally, though thresholds for mortgage insurance, stress tests, and pricing tiers are set by each country's regulators and lenders.",
+    related: ["mortgage", "equity", "appraisal"],
+  },
+  {
+    slug: "mortgage",
+    term: "Mortgage",
+    definition: "A loan used to buy or refinance property, secured against that property so the lender can recover the debt if the borrower defaults.",
+    explanation: "The borrower repays principal and interest over an agreed period, and the property acts as collateral. Mortgages vary by interest type, term, repayment structure, and flexibility, and the legal documents differ between jurisdictions. Missing payments can lead to repossession or foreclosure under local law, so affordability and buffers matter.",
+    example: "Example only: a buyer with an illustrative 90,000 deposit on a 450,000 home might take a mortgage of 360,000 and repay it monthly with interest over an agreed period.",
+    countryContext: "A global product with local rules. Terms, consumer protections, insurance requirements, and default processes differ between the United States, United Kingdom, Canada, Australia, and elsewhere.",
+    related: ["amortization", "loan-to-value", "equity", "escrow"],
+  },
+  {
+    slug: "net-rental-yield",
+    term: "Net Rental Yield",
+    definition: "Annual rental income after operating expenses, expressed as a percentage of the property price or total acquisition cost.",
+    explanation: "Net yield subtracts costs such as management, insurance, maintenance, property taxes, and vacancy allowances from rent before dividing by the property value. It gives a more honest income comparison than gross yield, but it still excludes capital growth, loan costs, tax effects, and buying and selling expenses.",
+    example: "Example only: rent of an illustrative 24,000 a year with 8,000 of annual costs leaves 16,000 net, which on a 400,000 property is a net rental yield of 4 percent.",
+    countryContext: "Used by investors globally. Which costs and taxes apply depends on the country and property type, so comparisons should use local figures rather than imported assumptions.",
+    related: ["capital-appreciation", "equity", "mortgage"],
+  },
+  {
+    slug: "stamp-duty",
+    term: "Stamp Duty",
+    definition: "A tax payable on certain property purchases or transfers, calculated under rules set by the relevant government.",
+    explanation: "Stamp duty, called transfer duty or land transfer tax in some places, is usually paid by the buyer and based on the purchase price or market value. Rates, thresholds, concessions for first home buyers, and payment deadlines vary and change, so buyers must check current official guidance for the property's location.",
+    example: "Example only: on an illustrative purchase, stamp duty might add several thousand to upfront costs on top of the deposit and legal fees, which is why it belongs in the budget from the start. This example quotes no actual rate.",
+    countryContext: "Charged in various forms in the United Kingdom, Australia, and parts of Canada under different names. The United States generally uses recording and transfer charges that vary by state and county instead.",
+    related: ["closing-costs", "conveyancing", "title-deed"],
+  },
+  {
+    slug: "title-deed",
+    term: "Title Deed",
+    definition: "The legal document, or registered record, evidencing ownership of a property and the rights and restrictions attached to it.",
+    explanation: "Title records show who owns the property, its boundaries or legal description, and matters such as mortgages, easements, and covenants affecting it. Many jurisdictions now register title electronically, and buyers rely on official searches and professional checks rather than physical deeds alone to confirm ownership is clean.",
+    example: "Example only: before an illustrative purchase completes, a title search might reveal an old mortgage that was never discharged, which must be cleared so the buyer receives clean title at closing.",
+    countryContext: "Land registration systems differ: England and Wales, Scotland, Australian states, Canadian provinces, and United States counties each maintain their own records and guarantees.",
+    related: ["conveyancing", "freehold", "leasehold", "escrow"],
+  },
+];

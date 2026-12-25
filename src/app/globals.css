@@ -1,0 +1,41 @@
+@import "tailwindcss";
+:root{
+  --ink:#0d1b2a; --ink2:#13293f; --cream:#f7f2e9; --paper:#fffdf8;
+  --brass:#b98a2f; --brass2:#d9b45b; --teal:#0f766e; --muted:#5b6b7a; --line:#e5ddcb;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.font-display{font-family:Georgia,"Times New Roman",serif}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brass2);outline-offset:2px;border-radius:4px}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1rem}
+@media(min-width:768px){.wrap{padding-inline:1.5rem}}
+/* Animated hero skyline + aurora */
+.hero-bg{background:radial-gradient(60rem 30rem at 15% -10%,rgba(217,180,91,.35),transparent 60%),radial-gradient(50rem 26rem at 90% 0%,rgba(15,118,110,.45),transparent 60%),linear-gradient(160deg,#0d1b2a 0%,#13293f 55%,#0f3a3a 100%)}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-track{display:flex;gap:2.5rem;width:max-content;animation:drift 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise-1{animation-delay:.08s}.rise-2{animation-delay:.16s}.rise-3{animation-delay:.24s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floaty{animation:floaty 6s ease-in-out infinite}
+@keyframes shine{from{background-position:0% 50%}to{background-position:200% 50%}}
+.gold-text{background:linear-gradient(90deg,#d9b45b,#f3dfa0,#b98a2f,#d9b45b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(13,27,42,.35);border-color:var(--brass2)}
+.card .thumb{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb{transform:scale(1.06)}
+.mega{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.group\/nav:hover .mega,.group\/nav:focus-within .mega{opacity:1;visibility:visible;transform:none}
+@keyframes windowGlow{0%,100%{opacity:.25}50%{opacity:.95}}
+.win{animation:windowGlow 3.4s ease-in-out infinite}
+.prose-body p{margin-bottom:1rem;line-height:1.75;color:#24344a}
+.prose-body h2{font-family:Georgia,serif;font-size:1.6rem;margin:2rem 0 .75rem}
+.prose-body ul{list-style:disc;padding-left:1.4rem;margin-bottom:1rem;line-height:1.7}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+  .ticker-track{animation:none}
+}
