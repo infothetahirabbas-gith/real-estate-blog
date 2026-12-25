@@ -20,3 +20,15 @@ for (const file of readdirSync(srcDir).filter((f) => f.endsWith(".webp.b64"))) {
   }
 }
 console.log(`decode-images: ${written} image(s) written to public/images`);
+
+// Favicon / app icons travel the same way (assets/icons-b64/*.b64 -> public/*).
+const iconSrc = path.join(root, "assets", "icons-b64");
+if (existsSync(iconSrc)) {
+  let icons = 0;
+  for (const file of readdirSync(iconSrc).filter((f) => f.endsWith(".b64"))) {
+    const out = path.join(root, "public", file.replace(/\.b64$/, ""));
+    const bytes = Buffer.from(readFileSync(path.join(iconSrc, file), "utf8"), "base64");
+    if (!existsSync(out) || !readFileSync(out).equals(bytes)) { writeFileSync(out, bytes); icons++; }
+  }
+  console.log(`decode-images: ${icons} icon(s) written to public/`);
+}

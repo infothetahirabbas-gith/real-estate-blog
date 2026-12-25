@@ -15,7 +15,7 @@ export default function NotFound() {
         <Image src={heroImage.src} alt={heroImage.alt} fill sizes="100vw" priority className="kenburns object-cover" />
         <span className="absolute inset-0 bg-gradient-to-b from-[#0d1b2a]/80 via-[#0d1b2a]/65 to-[#0d1b2a]" aria-hidden="true" />
         <div className="wrap relative z-10 py-20 text-center md:py-24">
-          <p className="floaty font-display text-8xl font-bold leading-none md:text-9xl">
+          <p className="floaty font-display text-[clamp(4.5rem,22vw,6rem)] font-bold leading-none md:text-9xl">
             <span className="shine-text gold-text">404</span>
           </p>
           <h1 className="rise font-display mt-5 text-3xl font-bold md:text-4xl">This page has moved out</h1>

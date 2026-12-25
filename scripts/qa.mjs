@@ -18,6 +18,7 @@ while (queue.length) {
       for (const m of text.matchAll(/href="(\/[^"#?]*)"/g)) {
         let href = m[1];
         if (href.startsWith("/api/") || href.startsWith("/_next/")) continue;
+        if (/\.(svg|png|ico|webmanifest|xml|txt|webp|jpg|css|js)$/.test(href)) continue;
         if (!href.endsWith("/") && !href.includes(".")) href += "/";
         if (!seen.has(href)) { seen.add(href); queue.push(href); }
       }

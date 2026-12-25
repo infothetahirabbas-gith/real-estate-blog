@@ -85,7 +85,7 @@ export default function GlossaryPage() {
           </Reveal>
         ))}
         <Reveal className="mt-14">
-          <div className="rounded-3xl bg-[#0d1b2a] p-8 text-white md:p-10">
+          <div className="rounded-3xl bg-[#0d1b2a] p-6 text-white sm:p-8 md:p-10">
             <h2 className="font-display text-2xl font-bold md:text-3xl">A term missing?</h2>
             <p className="mt-2 max-w-2xl leading-relaxed text-[#c8d6e4]">
               The glossary grows term by term, each with an example and country context. Search the guides for the word in context, or tell the editorial team which term to define next.

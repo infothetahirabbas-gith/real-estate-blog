@@ -59,7 +59,7 @@ export default function Counter({
 
   return (
     <div ref={ref} className={`text-center ${className}`}>
-      <p className="font-display text-4xl md:text-5xl font-bold gold-text" aria-hidden="true">
+      <p className="font-display text-[clamp(1.9rem,8vw,2.25rem)] md:text-5xl font-bold gold-text" aria-hidden="true">
         {prefix}
         {n.toLocaleString("en-GB")}
         {suffix}

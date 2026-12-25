@@ -463,7 +463,10 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 /* ---------- Footer ---------- */
 .footer-link {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-block: 0.3rem;
   transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 .footer-link::after {
@@ -489,6 +492,52 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .prose-body ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1rem; line-height: 1.7; }
 .prose-body a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .prose-body a:hover { color: var(--brass-dark); }
+
+
+/* ---------- Milestone 3: responsive perfection system ---------- */
+/* Breakpoint contract (verified in code + QA matrix):
+   320/360/390/430 mobile, 768/820/1024 tablet (drawer nav),
+   1280/1440/1920 laptop/desktop (full 11-item nav from 1280). */
+img, video, svg { max-width: 100%; }
+.grid > * { min-width: 0; }
+h1, h2, h3 { overflow-wrap: break-word; text-wrap: balance; }
+p, li { overflow-wrap: break-word; }
+input, select, textarea { font-size: 1rem; min-height: 2.75rem; }
+input[type="checkbox"], input[type="radio"] { min-height: 0; width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+.btn-primary, .btn-ghost, .btn-dark { min-height: 2.75rem; text-align: center; }
+.chip { min-height: 2.75rem; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.prose-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border-collapse: collapse; }
+.prose-body pre, .prose-body code { overflow-x: auto; max-width: 100%; }
+.header-wrap { max-width: 96rem; margin-inline: auto; padding-inline: clamp(0.75rem, 2.5vw, 2rem); }
+@media (max-width: 480px) {
+  .wrap, .wrap-narrow { padding-inline: 1rem; }
+  .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+  .reveal-left, .reveal-right { transform: translateY(28px); }
+  .section-pad { padding-block: 3rem; }
+}
+@media (hover: none) {
+  .card:hover, .card-hover:hover { transform: none; }
+  .card-hover:hover img, .img-zoom:hover img, .card:hover .thumb { transform: none; }
+}
+/* Hero: flagship layered magazine treatment */
+.hero-title { font-size: clamp(2.3rem, 6.2vw + 0.6rem, 4.6rem); line-height: 1.02; letter-spacing: -0.01em; }
+@media (max-width: 430px) { .hero-title { font-size: clamp(2.05rem, 10.5vw, 2.6rem); } }
+.hero-grain {
+  background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px);
+  background-size: 3px 3px; opacity: 0.14; mix-blend-mode: overlay;
+}
+@keyframes hero-orb { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(2.5rem,-1.5rem) scale(1.12); } }
+@keyframes hero-sweep { from { transform: translateX(-140%) skewX(-14deg); } to { transform: translateX(240%) skewX(-14deg); } }
+@keyframes scroll-cue { 0%,100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(0.45rem); opacity: 0.45; } }
+.hero-orb { animation: hero-orb 11s ease-in-out infinite; will-change: transform; }
+.hero-orb-2 { animation: hero-orb 14s ease-in-out infinite reverse; will-change: transform; }
+.hero-sweep { animation: hero-sweep 7s var(--ease-out) infinite; will-change: transform; }
+.scroll-cue { animation: scroll-cue 2.2s ease-in-out infinite; }
+.hero-frame { box-shadow: 0 40px 80px -32px rgba(0,0,0,0.65), 0 0 0 1px rgba(243,223,160,0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb, .hero-orb-2, .hero-sweep, .scroll-cue { animation: none !important; }
+}
 
 /* ---------- Reduced motion: everything settles instantly ---------- */
 @media (prefers-reduced-motion: reduce) {

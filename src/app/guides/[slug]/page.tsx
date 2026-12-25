@@ -268,7 +268,7 @@ export default async function GuidePage({ params }: Props) {
         <div className="relative overflow-hidden rounded-3xl text-white">
           <Image src={sectionImages.newsletter.src} alt={sectionImages.newsletter.alt} fill sizes="(max-width: 1280px) 100vw, 1280px" loading="lazy" className="object-cover" />
           <span className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/80 to-[#0d1b2a]/35" aria-hidden="true" />
-          <div className="relative z-10 grid gap-8 p-8 md:p-10 lg:grid-cols-2">
+          <div className="relative z-10 grid gap-8 p-6 sm:p-8 md:p-10 lg:grid-cols-2">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9b45b]">Weekly briefing</p>
               <h2 className="font-display mt-2 text-3xl font-bold">Guides like this, labelled for your country</h2>

@@ -76,7 +76,7 @@ function ImagePanel({ slug, label, tall = false }: { slug: string; label: string
         className="img-zoom object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />
       <span className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/85 via-transparent to-transparent" aria-hidden="true" />
-      <span className={`absolute inset-x-0 bottom-0 z-10 p-6 text-white ${tall ? "md:p-8" : ""}`}>
+      <span className={`absolute inset-x-0 bottom-0 z-10 p-5 text-white min-[480px]:p-6 ${tall ? "md:p-8" : ""}`}>
         <span className="chip inline-block rounded-full bg-[#b98a2f] px-3 py-1 text-[11px] font-bold uppercase tracking-wider">{label}</span>
         <span className="font-display mt-3 block text-2xl font-bold leading-snug">
           Open the hub <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -304,38 +304,42 @@ export default function HomePage() {
     <>
       {/* 1 Announcement bar is global (header). 2 Hero. 3 Featured story. */}
       <section className="relative overflow-hidden bg-[#0d1b2a] text-white">
-        <Image src={heroImage.src} alt={heroImage.alt} fill sizes="100vw" priority className="kenburns object-cover" />
-        <span className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/75 to-[#0d1b2a]/25" aria-hidden="true" />
+        <Image src={heroImage.src} alt={heroImage.alt} fill sizes="100vw" priority className="kenburns object-cover object-center" />
+        <span className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/78 to-[#0d1b2a]/30 max-lg:bg-gradient-to-b max-lg:from-[#0d1b2a]/88 max-lg:via-[#0d1b2a]/72 max-lg:to-[#0d1b2a]/55" aria-hidden="true" />
+        <span className="hero-grain absolute inset-0" aria-hidden="true" />
+        <span className="hero-orb pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#d9b45b]/25 blur-3xl" aria-hidden="true" />
+        <span className="hero-orb-2 pointer-events-none absolute -right-20 top-1/3 h-80 w-80 rounded-full bg-[#0f766e]/30 blur-3xl" aria-hidden="true" />
+        <span className="pointer-events-none absolute inset-y-0 w-1/3 overflow-hidden" aria-hidden="true"><span className="hero-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent" /></span>
         <span className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0d1b2a] to-transparent" aria-hidden="true" />
-        <div className="wrap relative z-10 pb-10 pt-14 md:pt-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
+        <div className="wrap relative z-10 pb-8 pt-10 min-[480px]:pt-14 md:pb-12 md:pt-20 xl:pt-24">
+          <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[1.15fr_1fr] xl:gap-14">
             <div className="min-w-0">
               <p className="rise text-xs font-bold uppercase tracking-[0.25em] text-[#d9b45b]">USA · UK · Canada · Australia</p>
-              <h1 className="rise rise-1 font-display mt-4 text-4xl font-bold leading-[1.05] md:text-6xl">
+              <h1 className="hero-title rise rise-1 font-display mt-4 max-w-[13ch] font-bold">
                 Real estate, explained like it <span className="shine-text gold-text">actually works.</span>
               </h1>
-              <p className="rise rise-2 mt-5 max-w-xl text-lg leading-relaxed text-[#c8d6e4]">
+              <p className="rise rise-2 mt-5 max-w-xl text-base leading-relaxed text-[#d7e3ef] min-[480px]:text-lg">
                 Buying, selling, renting, investing and mortgages across four countries, with every legal and tax rule labelled by jurisdiction and every number sourced or shown as a worked example.
               </p>
-              <div className="rise rise-3 mt-7 flex flex-wrap gap-3">
-                <Link href="/buying/" className="btn-primary rounded-xl bg-[#b98a2f] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#d9b45b] hover:text-[#0d1b2a]">
+              <div className="rise rise-3 mt-7 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
+                <Link href="/buying/" className="btn-primary rounded-xl bg-[#b98a2f] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#d9b45b] hover:text-[#0d1b2a]">
                   Start with buying guides
                 </Link>
-                <Link href="/calculators/" className="btn-ghost rounded-xl border border-white/40 px-6 py-3 font-semibold transition-colors hover:border-[#d9b45b] hover:text-[#d9b45b]">
+                <Link href="/calculators/" className="btn-ghost rounded-xl border border-white/50 bg-white/5 px-6 py-3.5 font-semibold text-white backdrop-blur transition-colors hover:border-[#d9b45b] hover:text-[#d9b45b]">
                   Try the calculators
                 </Link>
               </div>
-              <form action="/search/" className="mt-7 flex max-w-xl rounded-xl bg-white p-1.5 shadow-2xl">
+              <form action="/search/" className="mt-7 flex max-w-xl rounded-2xl bg-white/95 p-1.5 shadow-2xl ring-1 ring-white/40 backdrop-blur">
                 <label className="sr-only" htmlFor="hero-search">Search guides</label>
-                <input id="hero-search" name="q" placeholder="Search: stamp duty, rental yield, conveyancing..." className="min-w-0 flex-1 px-3 text-[#0d1b2a] outline-none" />
-                <button className="shrink-0 rounded-lg bg-[#0d1b2a] px-5 py-2.5 font-semibold text-white hover:bg-[#13293f]">Search</button>
+                <input id="hero-search" name="q" placeholder="Search: stamp duty, rental yield, conveyancing..." className="min-h-12 min-w-0 flex-1 px-3 text-base text-[#0d1b2a] outline-none" />
+                <button className="min-h-12 shrink-0 rounded-xl bg-[#0d1b2a] px-4 font-semibold text-white hover:bg-[#13293f] min-[480px]:px-5">Search</button>
               </form>
-              <ul className="mt-7 flex flex-wrap gap-2" aria-label="Site contents at a glance">
+              <ul className="mt-7 grid grid-cols-2 gap-2 min-[640px]:flex min-[640px]:flex-wrap" aria-label="Site contents at a glance">
                 {countChips.map((chip, i) => (
                   <li key={chip.label} className="floaty" style={{ animationDelay: `${i * 0.7}s` }}>
                     <Link
                       href={chip.href}
-                      className="chip inline-flex items-baseline gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm text-white shadow-lg backdrop-blur transition hover:border-[#d9b45b] hover:text-[#d9b45b]"
+                      className="chip flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-sm text-white shadow-lg backdrop-blur transition hover:border-[#d9b45b] hover:text-[#d9b45b] min-[640px]:w-auto min-[640px]:px-4"
                     >
                       <strong className="font-display text-lg leading-none text-[#d9b45b]">{chip.value}</strong> {chip.label}
                     </Link>
@@ -344,7 +348,7 @@ export default function HomePage() {
               </ul>
             </div>
             {hero && (
-              <article className="floaty min-w-0 overflow-hidden rounded-3xl bg-white text-[#0d1b2a] shadow-2xl">
+              <article className="hero-frame min-w-0 overflow-hidden rounded-3xl bg-white text-[#0d1b2a] shadow-2xl lg:floaty">
                 <Link href={`/guides/${hero.slug}/`} className="group relative block overflow-hidden" aria-label={hero.title}>
                   <span className="relative block aspect-[16/10] w-full">
                     <Image src={heroImg.src} alt={heroImg.alt} fill sizes="(max-width: 1024px) 100vw, 560px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -354,8 +358,8 @@ export default function HomePage() {
                     {hero.country} · {hero.readingMinutes} min read
                   </span>
                 </Link>
-                <div className="p-6">
-                  <h2 className="font-display text-2xl font-bold leading-snug">
+                <div className="p-5 min-[480px]:p-6">
+                  <h2 className="font-display text-xl font-bold leading-snug min-[480px]:text-2xl">
                     <Link href={`/guides/${hero.slug}/`} className="transition-colors hover:text-[#b98a2f]">{hero.title}</Link>
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#5b6b7a]">{hero.excerpt}</p>
@@ -363,7 +367,11 @@ export default function HomePage() {
               </article>
             )}
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 md:grid-cols-4">
+          <div className="mt-10 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d9b45b]">
+            <span className="scroll-cue inline-grid h-9 w-6 place-items-start justify-center rounded-full border border-white/40 pt-1.5" aria-hidden="true"><span className="h-2 w-1 rounded-full bg-[#d9b45b]" /></span>
+            <Link href="#featured" className="inline-flex min-h-11 items-center hover:text-white">Scroll to featured guides</Link>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 border-t border-white/15 pt-8 md:mt-10 md:grid-cols-4 md:gap-6">
             <Counter value={categories.length} label="Topic hubs" />
             <Counter value={subTotal} label="Subtopics mapped" />
             <Counter value={countries.length} label="Country ecosystems" />
@@ -460,7 +468,7 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
-            <div className="p-8 md:p-12">
+            <div className="p-6 sm:p-8 md:p-12">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9b45b]">Ultimate guides</p>
               <h2 className="font-display mt-2 text-3xl font-bold md:text-4xl">Start-to-finish playbooks, not listicles</h2>
               <p className="mt-3 leading-relaxed text-[#c8d6e4]">
@@ -616,7 +624,7 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-3xl text-white">
             <Image src={sectionImages.newsletter.src} alt={sectionImages.newsletter.alt} fill sizes="(max-width: 1280px) 100vw, 1280px" loading="lazy" className="object-cover" />
             <span className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/80 to-[#0d1b2a]/35" aria-hidden="true" />
-            <div className="relative z-10 grid gap-8 p-8 md:p-12 lg:grid-cols-2">
+            <div className="relative z-10 grid gap-8 p-6 sm:p-8 md:p-12 lg:grid-cols-2">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9b45b]">Weekly briefing</p>
                 <h2 className="font-display mt-2 text-3xl font-bold md:text-4xl">One email. Your country. No hype.</h2>

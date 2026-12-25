@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { useEffect, useState } from "react";
 import { brand } from "@/config/brand";
 import { categories } from "@/data/taxonomy";
@@ -148,19 +149,8 @@ export default function Footer() {
         {/* Link columns */}
         <div className="wrap py-14 grid gap-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.5fr_repeat(7,1fr)]">
           <div className="sm:col-span-2 md:col-span-3 xl:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2.5" aria-label={`${brand.name} home`}>
-              <svg viewBox="0 0 48 48" className="logo-mark w-10 h-10" aria-hidden="true">
-                <rect x="1" y="1" width="46" height="46" rx="11" fill="#13293f" stroke="#d9b45b" strokeOpacity="0.45" />
-                <g className="logo-roof">
-                  <path d="M7 21 L24 9 L41 21" fill="none" stroke="#d9b45b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-                <rect x="12" y="24" width="7" height="15" rx="1" fill="#f7f2e9" fillOpacity="0.92" />
-                <rect x="21" y="19" width="8" height="20" rx="1" fill="#f7f2e9" />
-                <rect x="31" y="26" width="6" height="13" rx="1" fill="#f7f2e9" fillOpacity="0.8" />
-                <rect className="win" x="23.5" y="22" width="3" height="4" fill="#d9b45b" />
-                <rect className="win" x="14" y="27" width="3" height="4" fill="#d9b45b" style={{ animationDelay: "0.9s" }} />
-              </svg>
-              <span className="font-display text-2xl font-bold text-white">{brand.name}</span>
+            <Link href="/" className="inline-flex" aria-label={`${brand.name} home`}>
+              <Logo dark compact />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-[#a9bccd] max-w-xs">{brand.description}</p>
             <p className="mt-3 text-sm font-semibold text-[#d9b45b]">{brand.tagline}</p>

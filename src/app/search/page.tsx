@@ -52,7 +52,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               name="q"
               defaultValue={q}
               placeholder="Try: stamp duty, rental yield, conveyancing"
-              className="min-w-56 flex-1 rounded-xl border border-white/20 bg-white px-4 py-3 text-[#0d1b2a] shadow-2xl outline-none focus:border-[#d9b45b]"
+              className="min-h-12 min-w-0 flex-1 basis-full min-[560px]:basis-56 rounded-xl border border-white/20 bg-white px-4 py-3 text-[#0d1b2a] shadow-2xl outline-none focus:border-[#d9b45b]"
             />
             <label className="sr-only" htmlFor="country">Country filter</label>
             <select id="country" name="country" defaultValue={country} className="rounded-xl border border-white/20 bg-white px-3 py-3 text-[#0d1b2a] shadow-2xl">
@@ -87,7 +87,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               <div className="relative min-h-56">
                 <Image src={guideImageForIndex(7).src} alt={guideImageForIndex(7).alt} fill sizes="(max-width: 768px) 100vw, 560px" loading="lazy" className="object-cover" />
               </div>
-              <div className="p-8">
+              <div className="p-5 min-[480px]:p-8">
                 <h2 className="font-display text-2xl font-bold">No results yet</h2>
                 <p className="mt-2 leading-relaxed text-[#24344a]">
                   Try a shorter term, check the spelling, or browse the <Link href="/resources/" className="font-semibold text-[#0f766e] hover:underline">guide library</Link>, <Link href="/glossary/" className="font-semibold text-[#0f766e] hover:underline">glossary</Link> and <Link href="/calculators/" className="font-semibold text-[#0f766e] hover:underline">calculators</Link>.

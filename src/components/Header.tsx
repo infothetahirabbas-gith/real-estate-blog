@@ -8,6 +8,7 @@ import { categories, navItems, type Category } from "@/data/taxonomy";
 import { countries } from "@/data/countries";
 import { articles } from "@/data/articles";
 import { categoryImages } from "@/data/images";
+import { Logo } from "@/components/Logo";
 
 /* Image registry entries may be a path string or an object with
    src and alt. Resolve defensively and fall back to the contracted
@@ -53,36 +54,6 @@ const resourceLinks: [string, string, string][] = [
 ];
 
 const popularSearches = ["Stamp duty", "Rental yield", "Conveyancing", "Mortgage pre-approval", "Freehold vs leasehold"];
-
-function LogoMark() {
-  return (
-    <svg viewBox="0 0 48 48" className="logo-mark w-11 h-11 shrink-0" role="img" aria-label={`${brand.name} logo`}>
-      <defs>
-        <linearGradient id="pa-logo-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#13293f" />
-          <stop offset="100%" stopColor="#0d1b2a" />
-        </linearGradient>
-        <linearGradient id="pa-logo-gold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#b98a2f" />
-          <stop offset="55%" stopColor="#f3dfa0" />
-          <stop offset="100%" stopColor="#d9b45b" />
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="46" height="46" rx="11" fill="url(#pa-logo-bg)" />
-      <rect x="1" y="1" width="46" height="46" rx="11" fill="none" stroke="#d9b45b" strokeOpacity="0.45" />
-      <g className="logo-roof">
-        <path d="M7 21 L24 9 L41 21" fill="none" stroke="url(#pa-logo-gold)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      <rect x="12" y="24" width="7" height="15" rx="1" fill="#f7f2e9" fillOpacity="0.92" />
-      <rect x="21" y="19" width="8" height="20" rx="1" fill="#f7f2e9" />
-      <rect x="31" y="26" width="6" height="13" rx="1" fill="#f7f2e9" fillOpacity="0.8" />
-      <rect className="win" x="23.5" y="22" width="3" height="4" fill="#d9b45b" />
-      <rect className="win" x="14" y="27" width="3" height="4" fill="#d9b45b" style={{ animationDelay: "0.7s" }} />
-      <rect className="win" x="32.5" y="29" width="3" height="4" fill="#d9b45b" style={{ animationDelay: "1.4s" }} />
-      <rect className="win" x="23.5" y="29" width="3" height="4" fill="#0f766e" style={{ animationDelay: "2s" }} />
-    </svg>
-  );
-}
 
 export default function Header() {
   const router = useRouter();
@@ -139,6 +110,14 @@ export default function Header() {
     if (searchOpen) searchInputRef.current?.focus();
   }, [searchOpen]);
 
+  /* Scroll lock while drawer or search overlay is open */
+  useEffect(() => {
+    if (!drawerOpen && !searchOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [drawerOpen, searchOpen]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -175,7 +154,7 @@ export default function Header() {
     <header className="sticky top-0 z-50">
       {/* Trending ticker: real guide and category links */}
       <div className="bg-[#0d1b2a] text-[#f7f2e9] text-xs">
-        <div className="wrap flex items-center gap-3 py-2">
+        <div className="header-wrap flex items-center gap-3 py-1">
           <span className="hidden sm:inline-flex items-center gap-1.5 shrink-0 font-bold uppercase tracking-widest text-[#d9b45b]">
             <span className="ticker-dot w-1.5 h-1.5 rounded-full bg-[#d9b45b]" aria-hidden="true" />
             Trending
@@ -189,7 +168,7 @@ export default function Header() {
                       key={`${copy}-${item.href}-${item.label}`}
                       href={item.href}
                       tabIndex={copy === 1 ? -1 : undefined}
-                      className="whitespace-nowrap font-medium hover:text-[#d9b45b] transition-colors"
+                      className="inline-flex min-h-9 items-center whitespace-nowrap font-medium hover:text-[#d9b45b] transition-colors"
                     >
                       <span className="text-[#d9b45b] mr-2" aria-hidden="true">◆</span>
                       {item.label}
@@ -199,7 +178,7 @@ export default function Header() {
               ))}
             </div>
           </div>
-          <Link href="/newsletter/" className="hidden lg:inline shrink-0 font-semibold text-[#d9b45b] hover:underline">
+          <Link href="/newsletter/" className="hidden lg:inline-flex min-h-9 items-center shrink-0 font-semibold text-[#d9b45b] hover:underline">
             Free weekly briefing
           </Link>
         </div>
@@ -211,18 +190,12 @@ export default function Header() {
           scrolled ? "shadow-[0_18px_40px_-22px_rgba(13,27,42,0.45)]" : "shadow-none"
         }`}
       >
-        <div className={`wrap relative flex items-center gap-2 transition-all duration-300 ${scrolled ? "py-1.5" : "py-2.5"}`}>
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 min-w-0" aria-label={`${brand.name} home`}>
-            <LogoMark />
-            <span className="leading-tight min-w-0">
-              <span className="font-display text-lg sm:text-xl font-bold block truncate">{brand.name}</span>
-              <span className="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-[#5b6b7a]">
-                Real Estate Knowledge
-              </span>
-            </span>
+        <div className={`header-wrap relative flex items-center gap-1.5 transition-all duration-300 ${scrolled ? "py-1.5" : "py-2.5"}`}>
+<Link href="/" className="shrink-0 min-w-0" aria-label={`${brand.name} home`}>
+            <Logo />
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5 ml-3 flex-1">
+          <nav aria-label="Main navigation" className="hidden min-[1280px]:flex items-center gap-0 ml-2 flex-1 min-w-0">
             {navItems.map((item) => {
               const cat = item.categorySlug ? categories.find((c) => c.slug === item.categorySlug) : undefined;
               const isResources = item.label === "Resources";
@@ -255,7 +228,7 @@ export default function Header() {
                     aria-haspopup={hasMega ? "true" : undefined}
                     aria-expanded={hasMega ? openMega === item.label && escClosed !== item.label : undefined}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="nav-link px-2 py-2 rounded-md text-[13px] font-semibold whitespace-nowrap hover:text-[#b98a2f] inline-flex items-center gap-1 transition-colors"
+                    className="nav-link min-h-11 px-1.5 min-[1500px]:px-2.5 py-2 rounded-md text-[12.5px] min-[1500px]:text-[13.5px] font-semibold whitespace-nowrap hover:text-[#b98a2f] inline-flex items-center gap-0.5 transition-colors"
                   >
                     {item.label}
                     {hasMega && (
@@ -268,7 +241,7 @@ export default function Header() {
                   {cat && img && (
                     <div
                       className={`mega absolute top-full pt-3 z-50 ${escClosed === item.label ? "mega-closed" : ""}`}
-                      style={{ left: "max(0.5rem, calc(50% - 29rem))", width: "min(58rem, calc(100vw - 1rem))" }}
+                      style={{ left: "max(0.75rem, calc(50% - 29rem))", width: "min(58rem, calc(100vw - 1.5rem))" }}
                     >
                       <div className="rounded-2xl border border-[#e5ddcb] bg-white shadow-2xl overflow-hidden grid grid-cols-[15rem_1fr_14rem]">
                         <Link href={`/${cat.slug}/`} className="group relative block min-h-64 overflow-hidden" aria-label={`View all ${cat.name}`}>
@@ -291,7 +264,7 @@ export default function Header() {
                           <ul className="mt-2 grid grid-cols-2 gap-x-5">
                             {cat.subcategories.slice(0, 12).map((s) => (
                               <li key={s.slug}>
-                                <Link href={`/${cat.slug}/${s.slug}/`} className="mega-link block text-sm py-1.5 text-[#24344a]">
+                                <Link href={`/${cat.slug}/${s.slug}/`} className="mega-link flex min-h-9 items-center text-sm py-1.5 text-[#24344a]">
                                   {s.name}
                                 </Link>
                               </li>
@@ -338,7 +311,7 @@ export default function Header() {
                   {isResources && (
                     <div
                       className={`mega absolute top-full pt-3 z-50 ${escClosed === item.label ? "mega-closed" : ""}`}
-                      style={{ left: "max(0.5rem, calc(50% - 21rem))", width: "min(42rem, calc(100vw - 1rem))" }}
+                      style={{ left: "max(0.75rem, calc(50% - 21rem))", width: "min(42rem, calc(100vw - 1.5rem))" }}
                     >
                       <div className="rounded-2xl border border-[#e5ddcb] bg-white shadow-2xl p-5">
                         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b98a2f]">Resources and tools</p>
@@ -371,7 +344,7 @@ export default function Header() {
               id="country-select"
               value={country}
               onChange={(e) => pickCountry(e.target.value)}
-              className="hidden min-[1400px]:block text-sm font-medium border border-[#e5ddcb] rounded-lg px-2 py-2 bg-white hover:border-[#b98a2f] transition-colors cursor-pointer"
+              className="hidden min-[1680px]:block text-sm font-medium border border-[#e5ddcb] rounded-lg px-2 py-2 bg-white hover:border-[#b98a2f] transition-colors cursor-pointer"
             >
               <option value="">Global edition</option>
               {countries.map((c) => (
@@ -385,20 +358,20 @@ export default function Header() {
               aria-expanded={searchOpen}
               aria-controls="site-search-panel"
               onClick={() => { setSearchOpen((v) => !v); setDrawerOpen(false); }}
-              className="grid place-items-center w-10 h-10 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] hover:text-[#b98a2f] transition-colors"
+              className="grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] hover:text-[#b98a2f] transition-colors"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" />
               </svg>
             </button>
-            <Link href="/newsletter/" className="btn-primary btn-sm hidden md:inline-flex">
+            <Link href="/newsletter/" className="btn-primary btn-sm hidden min-[1536px]:inline-flex">
               Subscribe
             </Link>
             <button
               ref={burgerRef}
               type="button"
-              className="xl:hidden grid place-items-center w-10 h-10 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] transition-colors"
+              className="min-[1280px]:hidden grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] transition-colors"
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav"
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
@@ -427,10 +400,10 @@ export default function Header() {
             role="dialog"
             aria-label="Site search"
             onKeyDown={trapSearchTab}
-            className="search-overlay border-t border-[#e5ddcb] bg-white/95 backdrop-blur shadow-2xl"
+            className="search-overlay max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-t border-[#e5ddcb] bg-white/95 backdrop-blur shadow-2xl"
           >
-            <div className="wrap py-6">
-              <form action="/search/" method="get" role="search" className="flex flex-wrap gap-3 max-w-3xl">
+            <div className="header-wrap py-5 sm:py-6">
+              <form action="/search/" method="get" role="search" className="flex flex-col gap-3 max-w-3xl min-[560px]:flex-row min-[560px]:flex-wrap">
                 <label className="sr-only" htmlFor="header-search-q">Search guides, topics and places</label>
                 <input
                   ref={searchInputRef}
@@ -438,7 +411,7 @@ export default function Header() {
                   name="q"
                   type="search"
                   placeholder="Search: stamp duty, rental yield, conveyancing"
-                  className="flex-1 min-w-0 basis-56 rounded-xl border border-[#e5ddcb] bg-white px-4 py-3 text-base"
+                  className="min-h-12 flex-1 min-w-0 basis-auto min-[560px]:basis-56 rounded-xl border border-[#e5ddcb] bg-white px-4 py-3 text-base"
                 />
                 <button type="submit" className="btn-primary">Search</button>
                 <button
@@ -474,9 +447,9 @@ export default function Header() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="drawer-panel xl:hidden border-t border-[#e5ddcb] bg-white max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain"
+            className="drawer-panel min-[1280px]:hidden border-t border-[#e5ddcb] bg-white max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
           >
-            <div className="wrap py-4">
+            <div className="header-wrap py-4">
               <form action="/search/" method="get" role="search" className="flex gap-2 mb-4">
                 <label className="sr-only" htmlFor="mobile-search-q">Search guides</label>
                 <input
@@ -484,7 +457,7 @@ export default function Header() {
                   name="q"
                   type="search"
                   placeholder="Search guides and topics"
-                  className="flex-1 min-w-0 rounded-xl border border-[#e5ddcb] px-4 py-2.5"
+                  className="min-h-12 flex-1 min-w-0 rounded-xl border border-[#e5ddcb] px-4 py-2.5 text-base"
                 />
                 <button type="submit" className="btn-primary btn-sm">Search</button>
               </form>
@@ -499,7 +472,7 @@ export default function Header() {
                         <Link
                           href={item.href}
                           aria-current={isActive(item.href) ? "page" : undefined}
-                          className="flex-1 py-3 px-2 rounded-lg font-semibold hover:bg-[#f7f2e9] hover:text-[#b98a2f] transition-colors"
+                          className="flex min-h-12 flex-1 items-center py-3 px-2 rounded-lg font-semibold hover:bg-[#f7f2e9] hover:text-[#b98a2f] transition-colors"
                         >
                           {item.label}
                         </Link>
@@ -510,7 +483,7 @@ export default function Header() {
                             aria-controls={`mobile-sub-${cat.slug}`}
                             aria-label={`${expanded ? "Hide" : "Show"} ${item.label} subtopics`}
                             onClick={() => setAccordion(expanded ? null : item.label)}
-                            className="grid place-items-center w-10 h-10 rounded-lg border border-[#e5ddcb] hover:border-[#b98a2f] transition-colors"
+                            className="grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] hover:border-[#b98a2f] transition-colors"
                           >
                             <svg
                               className={`w-4 h-4 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
@@ -525,13 +498,13 @@ export default function Header() {
                         <ul id={`mobile-sub-${cat.slug}`} className="accordion-panel pb-3 pl-2 grid grid-cols-1 min-[480px]:grid-cols-2 gap-x-4">
                           {cat.subcategories.slice(0, 12).map((s) => (
                             <li key={s.slug}>
-                              <Link href={`/${cat.slug}/${s.slug}/`} className="block py-1.5 px-2 text-sm text-[#24344a] rounded hover:bg-[#f7f2e9] hover:text-[#b98a2f]">
+                              <Link href={`/${cat.slug}/${s.slug}/`} className="flex min-h-11 items-center py-2 px-2 text-sm text-[#24344a] rounded hover:bg-[#f7f2e9] hover:text-[#b98a2f]">
                                 {s.name}
                               </Link>
                             </li>
                           ))}
                           <li className="min-[480px]:col-span-2">
-                            <Link href={`/${cat.slug}/`} className="block py-1.5 px-2 text-sm font-semibold text-[#b98a2f]">
+                            <Link href={`/${cat.slug}/`} className="flex min-h-11 items-center py-2 px-2 text-sm font-semibold text-[#b98a2f]">
                               View all {cat.name} →
                             </Link>
                           </li>
