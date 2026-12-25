@@ -1,0 +1,77 @@
+# Image sources
+
+All production images are real photographs stored locally in `public/images`
+as WebP. Nothing is hotlinked. Each file below was downloaded once, resized
+to its target width (never upscaled) and re-encoded as WebP.
+
+How to read the license notes:
+
+- Pexels: downloaded from the Pexels image CDN. The source page is the
+  canonical Pexels photo page for that photo ID. Pexels License.
+- Unsplash: the photo ID and photographer slug come from the original
+  Unsplash download filename of the retrieved file (the form
+  `photographer-photoId-unsplash.jpg`). The source page is the canonical
+  Unsplash photo page for that ID, and the retrieved-via page is where the
+  file was actually fetched from. Unsplash License. Attribution is not
+  required by either license, but provenance is recorded here regardless.
+- Wikimedia Commons: license and author are taken from the Commons API
+  metadata for the file. Follow the stated CC terms, including attribution
+  and share-alike where they apply.
+
+| File | Subject | Source page | License note |
+| --- | --- | --- | --- |
+| public/images/hero.webp | Modern luxury home at dusk | https://unsplash.com/photos/2gDwlIim3Uw | Unsplash License. Photographer slug in filename: r architecture. Retrieved via https://www.forthegospel.org/read/tag/Trust. |
+| public/images/country-usa.webp | Chicago skyline and river, United States | https://unsplash.com/photos/oa-ZKU1-DJ0 | Unsplash License. Photographer slug in filename: dimitry anikin. Retrieved via https://nicolasavocat.com/le-lieu-d-imposition-de-la-tva/11055/. |
+| public/images/country-uk.webp | London skyline, Tower Bridge and the Shard | https://unsplash.com/photos/8aRexa0hxYo | Unsplash License. Photographer slug in filename: cphotos. Retrieved via https://150sec.com/uk-tech-scene-raised-15-3b-in-2025-as-investment-drops/. |
+| public/images/country-canada.webp | Toronto skyline and CN Tower | https://www.pexels.com/photo/35551344/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/country-australia.webp | Sydney Opera House and skyline | https://www.pexels.com/photo/7549817/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-buying.webp | Receiving keys to a new home | https://www.pexels.com/photo/7937959/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-selling.webp | Sold sign outside a house | https://www.pexels.com/photo/8470797/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-renting.webp | Apartment building for renters | https://unsplash.com/photos/wR11KBaB86U | Unsplash License. Photographer slug in filename: brandon griggs. Retrieved via https://www.mullenbergteam.com/blog-template/. |
+| public/images/category-investing.webp | Aerial city at sunset | https://www.pexels.com/photo/681333/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-mortgages.webp | Signing mortgage documents | https://unsplash.com/photos/doplSDELX7E | Unsplash License. Photographer slug in filename: romain dancre. Retrieved via https://patchingmortgageservices.ca/category/general/. |
+| public/images/category-property-management.webp | Worker maintaining a building facade | https://unsplash.com/photos/2zUjvV0M9dQ | Unsplash License. Photographer slug in filename: mkjr_. Retrieved via https://www.flat-living.co.uk/maintenance-schedule/. |
+| public/images/category-commercial-real-estate.webp | Modern commercial office building | https://www.pexels.com/photo/2606383/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-residential-real-estate.webp | Aerial view of suburban homes | https://unsplash.com/photos/ebuixpviQH0 | Unsplash License. Photographer slug in filename: j king. Retrieved via https://mistysells321.com/real-estate-news/page/8/. |
+| public/images/category-market-insights.webp | Aerial view of Tulsa skyline | https://commons.wikimedia.org/wiki/File:Tulsa_skyline_aerial,_April_2023.jpg | Wikimedia Commons, CC BY-SA 4.0. Author: Nils Huenerfuerst. |
+| public/images/category-property-law.webp | Reviewing property legal documents | https://www.pexels.com/photo/7875842/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-property-taxes.webp | Property tax paperwork and calculator | https://www.pexels.com/photo/7821685/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-home-improvement.webp | Home renovation in progress | https://www.pexels.com/photo/7218029/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-home-design.webp | Modern living room design | https://www.pexels.com/photo/6588568/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-real-estate-technology.webp | Searching for a home on a phone | https://www.pexels.com/photo/8730024/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-real-estate-careers.webp | Real estate agent with clients | https://www.pexels.com/photo/7641860/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-luxury-real-estate.webp | Luxury home with swimming pool | https://unsplash.com/photos/_TPTXZd9mOo | Unsplash License. Photographer slug in filename: webaliser. Retrieved via https://stavrosgroup.com/blog/a-guide-to-newport-coast-california/. |
+| public/images/category-property-development.webp | New homes under construction | https://unsplash.com/photos/cPGygeuE9KA | Unsplash License. Photographer slug in filename: szabo viktor. Retrieved via https://national-claims.co.uk/the-struggles-of-social-housing-in-london-a-guide/. |
+| public/images/category-vacation-rentals.webp | Lakeside cabin in forest | https://www.pexels.com/photo/5595718/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-property-insurance.webp | Hands holding a model house | https://www.pexels.com/photo/7579135/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/category-news.webp | Property news headlines | https://www.pexels.com/photo/3866816/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-01.webp | Detached family house | https://unsplash.com/photos/3Ignkeds3w8 | Unsplash License. Photographer slug in filename: dillon kydd. Retrieved via https://www.airdna.co/blog/buying-an-existing-airbnb. |
+| public/images/guide-02.webp | Modern kitchen interior | https://www.pexels.com/photo/7214454/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-03.webp | Apartment balcony at night | https://www.pexels.com/photo/15210485/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-04.webp | House keyring with banknotes | https://www.pexels.com/photo/29134213/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-05.webp | Calm bedroom interior | https://www.pexels.com/photo/6588582/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-06.webp | Row of townhouses | https://www.pexels.com/photo/17104554/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-07.webp | Modern bathroom interior | https://www.pexels.com/photo/7166551/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-08.webp | Aerial view of a suburb | https://www.pexels.com/photo/9203772/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-09.webp | Patio and garden at a home | https://unsplash.com/photos/E_6gn_IdJMs | Unsplash License. Photographer slug in filename: clay banks. Retrieved via https://idealmagazine.co.uk/breathe-new-life-into-your-garden-patio/. |
+| public/images/guide-10.webp | City apartments at dusk | https://www.pexels.com/photo/38423743/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-11.webp | Handshake sealing an agreement | https://www.pexels.com/photo/8112186/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/guide-12.webp | Cottage in the countryside | https://www.pexels.com/photo/434634/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/section-calculators.webp | Calculator with mortgage figures | https://www.pexels.com/photo/8292880/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/section-glossary.webp | Open dictionary with glasses | https://unsplash.com/photos/ABAmxzlot8E | Unsplash License. Photographer slug in filename: dariusz sankowski. Retrieved via https://insolvencyinsider.ca/p/new-post-8681eb648f9fbb44. |
+| public/images/section-research.webp | Research charts on a desk | https://www.pexels.com/photo/7698713/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/section-newsletter.webp | Mailbox for letters | https://www.pexels.com/photo/15578435/ | Pexels License. Downloaded from images.pexels.com. |
+
+Notes:
+
+- No watermarked, hotlink-blocked or expiring URLs were used. Every
+  candidate passed a cross-origin referer preflight before download, and
+  every chosen image was visually checked on a contact sheet.
+- Two first picks with a Getty Images contributor slug on Unsplash
+  (guide-04, guide-11) were replaced with Pexels photos to keep licensing
+  unambiguous. Two further first picks were replaced after visual review: the market-insights
+  dashboard photo (advertising metrics, off topic) was replaced with a
+  Commons aerial city view, and the residential top-down cul-de-sac was
+  replaced with a clearer aerial suburb view.
+- A few source files were smaller than the target width, so those WebP
+  files keep their native width instead of being upscaled.

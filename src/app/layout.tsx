@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Footer, { BackToTop } from "@/components/Footer";
 import { brand } from "@/config/brand";
 import { jsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
@@ -21,10 +21,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(org)} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+        <a href="#main" className="skip-link">Skip to content</a>
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );
