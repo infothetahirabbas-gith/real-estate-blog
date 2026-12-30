@@ -1,8 +1,15 @@
+export interface ArticleSubsection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
   table?: { headers: string[]; rows: string[][] };
+  subsections?: ArticleSubsection[];
 }
 
 export interface ArticleFaq { question: string; answer: string }

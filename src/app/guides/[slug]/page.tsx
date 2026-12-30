@@ -39,7 +39,41 @@ export default async function GuidePage({ params }: Props) {
     { label: "Share on WhatsApp", href: `https://wa.me/?text=${shareText}%20${shareUrl}` },
     { label: "Share by email", href: `mailto:?subject=${shareText}&body=${shareUrl}` },
   ];
-  const tocId = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  // Table of Contents (Human-First section 13): one collapsible dropdown on
+  // every viewport, generated from the actual article headings. IDs are
+  // stable slugs, de-duplicated so every anchor is unique and valid.
+  const slugify = (heading: string) =>
+    heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+  const usedIds = new Set<string>();
+  const uniqueId = (base: string) => {
+    let id = base;
+    let n = 2;
+    while (usedIds.has(id)) id = `${base}-${n++}`;
+    usedIds.add(id);
+    return id;
+  };
+  const sectionData = a.sections.map((s) => {
+    const id = uniqueId(slugify(s.heading));
+    return {
+      section: s,
+      id,
+      subsections: (s.subsections ?? []).map((sub) => ({
+        subsection: sub,
+        id: uniqueId(`${id}-${slugify(sub.heading)}`),
+      })),
+    };
+  });
+  const checklistId = a.checklist.length > 0 ? uniqueId("checklist") : null;
+  const faqsId = a.faqs && a.faqs.length > 0 ? uniqueId("faqs") : null;
+  const keepReadingId =
+    a.internalLinks && a.internalLinks.length > 0 ? uniqueId("keep-reading") : null;
+  const sourcesId = a.sources.length > 0 ? uniqueId("official-sources") : null;
+  const tocExtras = [
+    ...(checklistId ? [{ id: checklistId, label: "Checklist", marker: "✓" }] : []),
+    ...(faqsId ? [{ id: faqsId, label: "Frequently asked questions", marker: "?" }] : []),
+    ...(keepReadingId ? [{ id: keepReadingId, label: "Keep reading", marker: "→" }] : []),
+    ...(sourcesId ? [{ id: sourcesId, label: "Official sources", marker: "↗" }] : []),
+  ];
   return (
     <article className="wrap py-10">
       <Breadcrumbs items={[{ name: "Home", href: "/" }, ...(cat ? [{ name: cat.name, href: `/${cat.slug}/` }] : []), { name: a.title }]} />
@@ -90,27 +124,56 @@ export default async function GuidePage({ params }: Props) {
         </figcaption>
       </figure>
 
-      <details className="mt-8 max-w-3xl rounded-2xl border border-[#e5ddcb] bg-white p-5 lg:hidden">
-        <summary className="font-display cursor-pointer text-lg font-bold">In this guide</summary>
-        <ul className="mt-3 space-y-2 text-sm">
-          {a.sections.map((s) => (
-            <li key={s.heading}>
-              <a href={`#${tocId(s.heading)}`} className="font-medium hover:text-[#b98a2f]">{s.heading}</a>
-            </li>
-          ))}
-          {a.checklist.length > 0 && (
-            <li>
-              <a href="#checklist" className="font-medium hover:text-[#b98a2f]">Checklist</a>
-            </li>
-          )}
-        </ul>
-      </details>
+      <nav aria-label="Table of contents" className="mt-8 max-w-3xl">
+        <details className="group rounded-2xl border border-[#e5ddcb] bg-white p-5">
+          <summary className="font-display flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+            <span>Table of Contents</span>
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#e5ddcb] bg-[#f7f2e9] text-[#b98a2f] transition-transform duration-300 group-open:rotate-180"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+                <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </summary>
+          <ul className="mt-3 space-y-1 text-sm">
+            {sectionData.map(({ section: s, id, subsections }, i) => (
+              <li key={id}>
+                <a href={`#${id}`} className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1.5 font-medium transition hover:bg-[#f7f2e9] hover:text-[#b98a2f] sm:min-h-0">
+                  <span className="shrink-0 font-bold text-[#d9b45b]" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{s.heading}</span>
+                </a>
+                {subsections.length > 0 && (
+                  <ul className="ml-9 space-y-1 border-l border-[#e5ddcb] pl-3">
+                    {subsections.map(({ subsection: sub, id: subId }) => (
+                      <li key={subId}>
+                        <a href={`#${subId}`} className="flex min-h-11 items-center rounded-lg px-2 py-1.5 font-medium text-[#5b6b7a] transition hover:bg-[#f7f2e9] hover:text-[#b98a2f] sm:min-h-0">
+                          {sub.heading}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+            {tocExtras.map((x) => (
+              <li key={x.id}>
+                <a href={`#${x.id}`} className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1.5 font-medium transition hover:bg-[#f7f2e9] hover:text-[#b98a2f] sm:min-h-0">
+                  <span className="shrink-0 font-bold text-[#0f766e]" aria-hidden="true">{x.marker}</span>
+                  <span>{x.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </nav>
 
       <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1fr_300px]">
         <div className="prose-body min-w-0 max-w-3xl">
-          {a.sections.map((s) => (
-            <section key={s.heading} id={tocId(s.heading)} className="scroll-mt-28">
-              <h2>{s.heading}</h2>
+          {sectionData.map(({ section: s, id, subsections }) => (
+            <section key={id}>
+              <h2 id={id} className="scroll-mt-28">{s.heading}</h2>
               {s.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -143,13 +206,28 @@ export default async function GuidePage({ params }: Props) {
                   </table>
                 </div>
               )}
+              {subsections.map(({ subsection: sub, id: subId }) => (
+                <div key={subId}>
+                  <h3 id={subId} className="scroll-mt-28">{sub.heading}</h3>
+                  {sub.paragraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                  {sub.bullets && (
+                    <ul>
+                      {sub.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </section>
           ))}
           {a.checklist.length > 0 && (
-            <section id="checklist" className="mt-10 scroll-mt-28 overflow-hidden rounded-3xl border border-[#e5ddcb] bg-[#f7f2e9]">
+            <section className="mt-10 overflow-hidden rounded-3xl border border-[#e5ddcb] bg-[#f7f2e9]">
               <div className="flex items-center gap-3 border-b border-[#e5ddcb] bg-white px-6 py-4">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#0f766e] font-bold text-white" aria-hidden="true">✓</span>
-                <h2 style={{ margin: 0 }}>Checklist</h2>
+                <h2 id={checklistId ?? undefined} className="scroll-mt-28" style={{ margin: 0 }}>Checklist</h2>
               </div>
               <div className="grid gap-3 p-6">
                 {a.checklist.map((c, i) => (
@@ -162,8 +240,8 @@ export default async function GuidePage({ params }: Props) {
             </section>
           )}
           {a.faqs && a.faqs.length > 0 && (
-            <section className="mt-10 scroll-mt-28" id="faqs">
-              <h2>Frequently asked questions</h2>
+            <section className="mt-10">
+              <h2 id={faqsId ?? undefined} className="scroll-mt-28">Frequently asked questions</h2>
               <div className="grid gap-3">
                 {a.faqs.map((f) => (
                   <details key={f.question} className="rounded-2xl border border-[#e5ddcb] bg-white p-5">
@@ -175,8 +253,8 @@ export default async function GuidePage({ params }: Props) {
             </section>
           )}
           {a.internalLinks && a.internalLinks.length > 0 && (
-            <section className="mt-10 scroll-mt-28" id="keep-reading">
-              <h2>Keep reading</h2>
+            <section className="mt-10">
+              <h2 id={keepReadingId ?? undefined} className="scroll-mt-28">Keep reading</h2>
               <ul>
                 {a.internalLinks.map((l) => (
                   <li key={l.href}>
@@ -187,8 +265,8 @@ export default async function GuidePage({ params }: Props) {
             </section>
           )}
           {a.sources.length > 0 && (
-            <section className="mt-10 scroll-mt-28" id="official-sources">
-              <h2>Official sources</h2>
+            <section className="mt-10">
+              <h2 id={sourcesId ?? undefined} className="scroll-mt-28">Official sources</h2>
               <div className="grid gap-3">
                 {a.sources.map((s) => (
                   <a
@@ -252,60 +330,6 @@ export default async function GuidePage({ params }: Props) {
           </nav>
         </div>
         <aside className="min-w-0 space-y-6 lg:sticky lg:top-28">
-          <nav aria-label="Table of contents" className="hidden rounded-2xl border border-[#e5ddcb] bg-white p-5 lg:block">
-            <p className="font-display text-lg font-bold">In this guide</p>
-            <ul className="mt-3 space-y-1 text-sm">
-              {a.sections.map((s, i) => (
-                <li key={s.heading}>
-                  <a href={`#${tocId(s.heading)}`} className="flex gap-2.5 rounded-lg px-2 py-1.5 font-medium transition hover:bg-[#f7f2e9] hover:text-[#b98a2f]">
-                    <span className="shrink-0 font-bold text-[#d9b45b]">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{s.heading}</span>
-                  </a>
-                </li>
-              ))}
-              {a.checklist.length > 0 && (
-                <li>
-                  <a href="#checklist" className="flex gap-2.5 rounded-lg px-2 py-1.5 font-medium transition hover:bg-[#f7f2e9] hover:text-[#b98a2f]">
-                    <span className="shrink-0 font-bold text-[#0f766e]">✓</span>
-                    <span>Checklist</span>
-                  </a>
-                </li>
-              )}
-              {a.faqs && a.faqs.length > 0 && (
-            <section className="mt-10 scroll-mt-28" id="faqs">
-              <h2>Frequently asked questions</h2>
-              <div className="grid gap-3">
-                {a.faqs.map((f) => (
-                  <details key={f.question} className="rounded-2xl border border-[#e5ddcb] bg-white p-5">
-                    <summary className="font-display cursor-pointer text-lg font-bold">{f.question}</summary>
-                    <p className="mt-3 leading-relaxed text-[#5b6b7a]">{f.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )}
-          {a.internalLinks && a.internalLinks.length > 0 && (
-            <section className="mt-10 scroll-mt-28" id="keep-reading">
-              <h2>Keep reading</h2>
-              <ul>
-                {a.internalLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="font-semibold text-[#0f766e] hover:underline">{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {a.sources.length > 0 && (
-                <li>
-                  <a href="#official-sources" className="flex gap-2.5 rounded-lg px-2 py-1.5 font-medium transition hover:bg-[#f7f2e9] hover:text-[#b98a2f]">
-                    <span className="shrink-0 font-bold text-[#0f766e]">↗</span>
-                    <span>Official sources</span>
-                  </a>
-                </li>
-              )}
-            </ul>
-          </nav>
           {cat && (
             <Link href={`/${cat.slug}/`} className="group relative block overflow-hidden rounded-2xl" aria-label={`${cat.name} hub`}>
               <span className="relative block aspect-[16/10] w-full">
