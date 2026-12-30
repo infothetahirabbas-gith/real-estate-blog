@@ -244,8 +244,8 @@ export default async function GuidePage({ params }: Props) {
               <h2 id={faqsId ?? undefined} className="scroll-mt-28">Frequently asked questions</h2>
               <div className="grid gap-3">
                 {a.faqs.map((f) => (
-                  <details key={f.question} className="rounded-2xl border border-[#e5ddcb] bg-white p-5">
-                    <summary className="font-display cursor-pointer text-lg font-bold">{f.question}</summary>
+                  <details key={f.question} className="faq-item rounded-2xl border border-[#e5ddcb] bg-white p-5">
+                    <summary className="font-display flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden"><span>{f.question}</span><span className="faq-icon" aria-hidden="true">+</span></summary>
                     <p className="mt-3 leading-relaxed text-[#5b6b7a]">{f.answer}</p>
                   </details>
                 ))}
@@ -399,8 +399,8 @@ export default async function GuidePage({ params }: Props) {
         "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt,
         datePublished: a.publishedAt, dateModified: a.updatedAt,
         author: { "@type": "Organization", name: `${brand.name} Editorial Team` },
-        publisher: { "@type": "Organization", name: brand.name },
-        mainEntityOfPage: `${brand.url}/guides/${a.slug}/`, image: a.image ? `${brand.url}${a.image.src}` : undefined,
+        publisher: { "@type": "Organization", name: brand.name, url: brand.url, logo: { "@type": "ImageObject", url: `${brand.url}/android-chrome-512x512.png` } },
+        mainEntityOfPage: `${brand.url}/guides/${a.slug}/`, image: `${brand.url}${heroImg.src}`,
       })} />
       {a.faqs && a.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({

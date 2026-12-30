@@ -560,3 +560,8 @@ input[type="checkbox"], input[type="radio"] { min-height: 0; width: 1.15rem; hei
 }
 
 } /* end @layer components */
+
+/* FAQ accordion icon: + collapsed, rotates to minus-like x when open */
+.faq-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid #e5ddcb;font-size:20px;line-height:1;transition:transform .2s ease}
+.faq-item[open] .faq-icon{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:3px solid #0f766e;outline-offset:3px;border-radius:8px}
