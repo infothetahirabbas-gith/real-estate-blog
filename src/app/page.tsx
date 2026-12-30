@@ -285,12 +285,13 @@ function GuideSection({ kicker, title, slug, variant }: { kicker: string; title:
 export default function HomePage() {
   const all = allArticles();
   const featured = all.filter((a) => a.featured);
-  const hero = featured[0] || all[0];
-  const featuredRow = (featured.length ? featured : all).slice(1, 6);
+  const latest = [...all].sort((x, y) => y.publishedAt.localeCompare(x.publishedAt));
+  const hero = latest[0] || featured[0] || all[0];
+  const featuredRow = latest.slice(1, 6);
   const ultimate = [...all].sort((x, y) => y.readingMinutes - x.readingMinutes).slice(0, 4);
   const editorPicks = (featured.length ? featured : all).slice(0, 5);
   const subTotal = categories.reduce((n, c) => n + c.subcategories.length, 0);
-  const trending = ["First-time buyers", "Mortgage pre-approval", "Freehold vs leasehold", "Rental yield", "Stamp duty", "Buy-to-let", "Conveyancing", "Loan-to-value", "Negative gearing", "Land transfer tax"];
+  const trending = ["How much house can I afford", "Mortgage points", "House hacking", "Rent affordability", "Tenant screening", "Triple net lease", "Townhouse vs condo", "Months of supply", "Easements", "What to fix before selling"];
   const countChips = [
     { value: categories.length, label: "categories", href: "#categories" },
     { value: countries.length, label: "countries", href: "#countries" },
@@ -298,7 +299,7 @@ export default function HomePage() {
     { value: calculatorList.length, label: "calculators", href: "#calculators" },
     { value: glossary.length, label: "glossary terms", href: "#glossary" },
   ];
-  const heroImg = hero ? guideImageForIndex(guideIndexForSlug(hero.slug)) : heroImage;
+  const heroImg = hero ? (hero.image ?? guideImageForIndex(guideIndexForSlug(hero.slug))) : heroImage;
 
   return (
     <>
@@ -401,7 +402,7 @@ export default function HomePage() {
       {/* 5 Featured guides: lead card plus supporting grid */}
       <section id="featured" className="wrap section-pad scroll-mt-24 py-14">
         <Reveal>
-          <SectionHead kicker="Editors picks" title="Featured guides" href="/resources/" linkLabel="All guides" />
+          <SectionHead kicker="Published today" title="Latest guides" href="/resources/" linkLabel="All guides" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredRow.map((a, i) => (
               <div key={a.slug} className={i === 0 ? "md:col-span-2 lg:row-span-1" : ""}>

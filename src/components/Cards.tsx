@@ -52,7 +52,7 @@ export function ArticleCard({
   large?: boolean;
 }) {
   const cat = categoryBySlug(a.categorySlug);
-  const img = guideImageForIndex(imageIndex ?? guideIndexForSlug(a.slug));
+  const img = a.image ?? guideImageForIndex(imageIndex ?? guideIndexForSlug(a.slug));
   return (
     <article className="card card-hover group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e5ddcb] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(13,27,42,0.35)]">
       <Link href={`/guides/${a.slug}/`} className="relative block shrink-0 overflow-hidden" aria-label={a.title}>

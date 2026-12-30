@@ -2,7 +2,10 @@ export interface ArticleSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
 }
+
+export interface ArticleFaq { question: string; answer: string }
 
 export interface Article {
   slug: string;
@@ -15,6 +18,12 @@ export interface Article {
   publishedAt: string;
   updatedAt: string;
   featured?: boolean;
+  seoTitle?: string;
+  metaDescription?: string;
+  quickAnswer?: string;
+  image?: { src: string; alt: string };
+  faqs?: ArticleFaq[];
+  internalLinks?: { label: string; href: string }[];
   sections: ArticleSection[];
   checklist: string[];
   sources: { label: string; url: string }[];

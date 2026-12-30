@@ -75,3 +75,19 @@ Notes:
   replaced with a clearer aerial suburb view.
 - A few source files were smaller than the target width, so those WebP
   files keep their native width instead of being upscaled.
+
+Day 1 daily articles, 30 Dec 2026. Downloaded from images.pexels.com with
+cross-origin referer preflight, centre-cropped to 1200x750, WebP quality 82.
+
+| File | Subject | Source page | License note |
+| --- | --- | --- | --- |
+| public/images/article-how-much-house-can-you-afford.webp | Couple reviewing home buying paperwork with calculator | https://www.pexels.com/photo/6964107/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-what-to-fix-before-selling-your-house.webp | Painting an interior wall before selling | https://www.pexels.com/photo/7218560/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-much-rent-can-you-afford.webp | Hand holding apartment keys at a doorway | https://www.pexels.com/photo/31989061/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-house-hacking-for-beginners.webp | Two-storey suburban home at dusk | https://www.pexels.com/photo/106399/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-mortgage-discount-points-explained.webp | Calculator over mortgage loan documents | https://www.pexels.com/photo/8292798/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-tenant-screening-checklist-for-landlords.webp | Reviewing a rental application at a desk | https://www.pexels.com/photo/7979404/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-triple-net-lease-explained.webp | Brick commercial building with retail shops | https://www.pexels.com/photo/18326823/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-townhouse-vs-condo-ownership.webp | Red-brick townhouses with shared walls | https://www.pexels.com/photo/5847367/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-months-of-supply-housing-market.webp | For sale sign in front of a suburban house | https://www.pexels.com/photo/7937268/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-what-is-an-easement.webp | Wooden fence and gate across a grassy field | https://www.pexels.com/photo/17256772/ | Pexels License. Downloaded from images.pexels.com. |
