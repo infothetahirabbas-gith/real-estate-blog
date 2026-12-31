@@ -9,9 +9,8 @@ import { pageMeta, jsonLd } from "@/lib/seo";
 import { ArticleCard, CategoryCard, CountryCard, SectionHead, guideIndexForSlug } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
-import NewsletterForm from "@/components/NewsletterForm";
 import { calculatorList } from "@/data/calculators";
-import { categoryImages, guideImageForIndex, heroImage, sectionImages } from "@/data/images";
+import { articleImageFor, categoryImages, guideImageForIndex, heroImage, sectionImages } from "@/data/images";
 
 export const metadata = pageMeta("Global Real Estate Knowledge for Buyers, Sellers, Renters and Investors", brand.description, "/");
 export const dynamic = "force-dynamic";
@@ -40,8 +39,8 @@ function Chips({ slug, dark = false, limit = 8 }: { slug: string; dark?: boolean
   );
 }
 
-function GuideLine({ a, index, dark = false }: { a: Article; index: number; dark?: boolean }) {
-  const img = guideImageForIndex(index);
+function GuideLine({ a, dark = false }: { a: Article; index?: number; dark?: boolean }) {
+  const img = articleImageFor(a);
   return (
     <Link
       href={`/guides/${a.slug}/`}
@@ -77,7 +76,7 @@ function ImagePanel({ slug, label, tall = false }: { slug: string; label: string
       />
       <span className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/85 via-transparent to-transparent" aria-hidden="true" />
       <span className={`absolute inset-x-0 bottom-0 z-10 p-5 text-white min-[480px]:p-6 ${tall ? "md:p-8" : ""}`}>
-        <span className="chip inline-block rounded-full bg-[#b98a2f] px-3 py-1 text-[11px] font-bold uppercase tracking-wider">{label}</span>
+        <span className="chip inline-block rounded-full bg-[#b98a2f] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">{label}</span>
         <span className="font-display mt-3 block text-2xl font-bold leading-snug">
           Open the hub <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>
@@ -237,14 +236,14 @@ function GuideSection({ kicker, title, slug, variant }: { kicker: string; title:
       <section className="wrap section-pad py-12">
         <Reveal>
           {head()}
-          <div className="grid gap-6 pb-2 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {items.map((a, i) => (
-              <div key={a.slug} className={i === 1 ? "md:translate-y-6" : ""}>
+              <div key={a.slug}>
                 <ArticleCard a={a} imageIndex={base + i} />
               </div>
             ))}
             {items.length < 3 && (
-              <div className={items.length === 1 ? "md:translate-y-6" : ""}>
+              <div>
                 <ImagePanel slug={slug} label={cat?.name || title} />
               </div>
             )}
@@ -256,7 +255,7 @@ function GuideSection({ kicker, title, slug, variant }: { kicker: string; title:
             )}
           </div>
           {items.length >= 2 && (
-            <div className="mt-10">
+            <div className="mt-6">
               <Chips slug={slug} limit={6} />
             </div>
           )}
@@ -299,7 +298,7 @@ export default function HomePage() {
     { value: calculatorList.length, label: "calculators", href: "#calculators" },
     { value: glossary.length, label: "glossary terms", href: "#glossary" },
   ];
-  const heroImg = hero ? (hero.image ?? guideImageForIndex(guideIndexForSlug(hero.slug))) : heroImage;
+  const heroImg = hero ? articleImageFor(hero) : heroImage;
 
   return (
     <>
@@ -337,7 +336,7 @@ export default function HomePage() {
               </form>
               <ul className="mt-7 grid grid-cols-2 gap-2 min-[640px]:flex min-[640px]:flex-wrap" aria-label="Site contents at a glance">
                 {countChips.map((chip, i) => (
-                  <li key={chip.label} className="floaty" style={{ animationDelay: `${i * 0.7}s` }}>
+                  <li key={chip.label}>
                     <Link
                       href={chip.href}
                       className="chip flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-sm text-white shadow-lg backdrop-blur transition hover:border-[#d9b45b] hover:text-[#d9b45b] min-[640px]:w-auto min-[640px]:px-4"
@@ -349,7 +348,7 @@ export default function HomePage() {
               </ul>
             </div>
             {hero && (
-              <article className="hero-frame min-w-0 overflow-hidden rounded-3xl bg-white text-[#0d1b2a] shadow-2xl lg:floaty">
+              <article className="hero-frame min-w-0 overflow-hidden rounded-3xl bg-white text-[#0d1b2a] shadow-2xl">
                 <Link href={`/guides/${hero.slug}/`} className="group relative block overflow-hidden" aria-label={hero.title}>
                   <span className="relative block aspect-[16/10] w-full">
                     <Image src={heroImg.src} alt={heroImg.alt} fill sizes="(max-width: 1024px) 100vw, 560px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -405,7 +404,7 @@ export default function HomePage() {
           <SectionHead kicker="Published today" title="Latest guides" href="/resources/" linkLabel="All guides" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredRow.map((a, i) => (
-              <div key={a.slug} className={i === 0 ? "md:col-span-2 lg:row-span-1" : ""}>
+              <div key={a.slug} className={i === 0 ? "md:col-span-2" : ""}>
                 <ArticleCard a={a} imageIndex={i + 1} large={i === 0} />
               </div>
             ))}
@@ -505,7 +504,7 @@ export default function HomePage() {
               <Image src={sectionImages.calculators.src} alt={sectionImages.calculators.alt} fill sizes="(max-width: 1024px) 100vw, 520px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
               <span className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/90 via-[#0d1b2a]/20 to-transparent" aria-hidden="true" />
               <span className="absolute inset-x-0 bottom-0 z-10 p-6 text-white">
-                <span className="chip inline-block rounded-full bg-[#b98a2f] px-3 py-1 text-[11px] font-bold uppercase tracking-wider">{calculatorList.length} working tools</span>
+                <span className="chip inline-block rounded-full bg-[#b98a2f] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">{calculatorList.length} working tools</span>
                 <span className="font-display mt-3 block text-2xl font-bold">Formulas shown. Rates entered by you.</span>
                 <span className="mt-1 block text-sm text-[#c8d6e4]">No assumed market rate, no invented tax band.</span>
               </span>
@@ -598,7 +597,7 @@ export default function HomePage() {
             <p className="-mt-3 mb-5 text-sm text-[#5b6b7a]">Chosen by our editors as the best first reads. We do not publish read counts we cannot verify.</p>
             <ol className="space-y-3">
               {editorPicks.map((a, i) => {
-                const img = guideImageForIndex(i + 3);
+                const img = articleImageFor(a);
                 return (
                   <li key={a.slug}>
                     <Link href={`/guides/${a.slug}/`} className="group flex items-center gap-4 rounded-2xl border border-[#e5ddcb] bg-white p-3 transition duration-300 hover:-translate-y-0.5 hover:border-[#b98a2f] hover:shadow-lg">
@@ -638,8 +637,10 @@ export default function HomePage() {
                   <li>◆ Corrections and updates to guides you have read</li>
                 </ul>
               </div>
-              <div className="rounded-2xl bg-white p-6 text-[#0d1b2a] shadow-2xl">
-                <NewsletterForm />
+              <div className="flex items-center lg:justify-end">
+                <Link href="#newsletter" className="btn-primary rounded-xl bg-[#b98a2f] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#d9b45b] hover:text-[#0d1b2a]">
+                  Subscribe to the weekly briefing
+                </Link>
               </div>
             </div>
           </div>

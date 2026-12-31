@@ -5,7 +5,7 @@ export const corePages: CorePage[] = [
   P("about", "About Us", "What this publication is, who it serves and how it works.", [
     ["A knowledge platform, not a listings site", ["We publish educational real estate content for buyers, sellers, renters, landlords, investors and professionals across the United States, United Kingdom, Canada and Australia. We do not sell property, arrange mortgages or process transactions, and nothing here is financial, legal or tax advice for your situation."]],
     ["How we work", ["Every guide is labelled by jurisdiction where rules differ. Figures are either sourced, dated and attributed, or clearly shown as worked examples with round numbers. We do not invent statistics, author credentials, testimonials or market forecasts."]],
-    ["Working title", ["The publication is being built under a working title while the final brand name is confirmed by the publisher. The editorial standards on this site apply from day one, whatever the masthead becomes."]],
+    ["Property Atlas", ["Property Atlas is a global real estate publication covering the United States, United Kingdom, Canada and Australia. The editorial standards on this site apply to every guide we publish."]],
   ]),
   P("advertise", "Advertise With Us", "Advertising and partnership options, with editorial independence protected.", [
     ["Options", ["Display advertising, clearly labelled sponsored content, newsletter sponsorship and research partnerships are planned as the audience grows. Sponsored material is always labelled, and advertisers never approve editorial conclusions."]],

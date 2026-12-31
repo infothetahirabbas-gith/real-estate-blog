@@ -159,16 +159,16 @@ export default function Header() {
             <span className="ticker-dot w-1.5 h-1.5 rounded-full bg-[#d9b45b]" aria-hidden="true" />
             Trending
           </span>
-          <div className="marquee marquee-mask flex-1 min-w-0" aria-label="Trending guides and topics">
+          <div className="marquee flex-1 min-w-0 overflow-hidden" aria-label="Trending guides and topics">
             <div className="marquee-track">
               {[0, 1].map((copy) => (
-                <span key={copy} className="flex gap-10 pr-10" aria-hidden={copy === 1 || undefined}>
+                <span key={copy} className="flex shrink-0 gap-10 pr-10" aria-hidden={copy === 1 || undefined}>
                   {tickerItems.map((item) => (
                     <Link
                       key={`${copy}-${item.href}-${item.label}`}
                       href={item.href}
                       tabIndex={copy === 1 ? -1 : undefined}
-                      className="inline-flex min-h-9 items-center whitespace-nowrap font-medium hover:text-[#d9b45b] transition-colors"
+                      className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap font-medium hover:text-[#d9b45b] transition-colors"
                     >
                       <span className="text-[#d9b45b] mr-2" aria-hidden="true">◆</span>
                       {item.label}
@@ -190,12 +190,58 @@ export default function Header() {
           scrolled ? "shadow-[0_18px_40px_-22px_rgba(13,27,42,0.45)]" : "shadow-none"
         }`}
       >
-        <div className={`header-wrap relative flex items-center gap-1.5 transition-all duration-300 ${scrolled ? "py-1.5" : "py-2.5"}`}>
-<Link href="/" className="shrink-0 min-w-0" aria-label={`${brand.name} home`}>
-            <Logo />
-          </Link>
+        <div className="header-wrap relative">
+          <div className={`flex items-center gap-2 transition-all duration-300 ${scrolled ? "py-1.5" : "py-2.5"}`}>
+            <Link href="/" className="shrink-0 min-w-0" aria-label={`${brand.name} home`}>
+              <Logo />
+            </Link>
 
-          <nav aria-label="Main navigation" className="hidden min-[1280px]:flex items-center gap-0 ml-2 flex-1 min-w-0">
+          <div className="ml-auto flex items-center gap-2 shrink-0">
+            <label className="sr-only" htmlFor="country-select">Country edition</label>
+            <select
+              id="country-select"
+              value={country}
+              onChange={(e) => pickCountry(e.target.value)}
+              className="hidden xl:block text-sm font-medium border border-[#e5ddcb] rounded-lg px-2 py-2 bg-white hover:border-[#b98a2f] transition-colors cursor-pointer"
+            >
+              <option value="">Global edition</option>
+              {countries.map((c) => (
+                <option key={c.slug} value={c.slug}>{c.name}</option>
+              ))}
+            </select>
+            <button
+              ref={searchBtnRef}
+              type="button"
+              aria-label={searchOpen ? "Close search" : "Open search"}
+              aria-expanded={searchOpen}
+              aria-controls="site-search-panel"
+              onClick={() => { setSearchOpen((v) => !v); setDrawerOpen(false); }}
+              className="grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] hover:text-[#b98a2f] transition-colors"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+            </button>
+            <Link href="#newsletter" className="btn-primary btn-sm hidden lg:inline-flex">
+              Subscribe
+            </Link>
+            <button
+              ref={burgerRef}
+              type="button"
+              className="lg:hidden grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] transition-colors"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-nav"
+              aria-label={drawerOpen ? "Close menu" : "Open menu"}
+              onClick={() => { setDrawerOpen((v) => !v); setSearchOpen(false); }}
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                {drawerOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+          </div>
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center justify-between gap-0 border-t border-[#e5ddcb]/80 min-w-0">
             {navItems.map((item) => {
               const cat = item.categorySlug ? categories.find((c) => c.slug === item.categorySlug) : undefined;
               const isResources = item.label === "Resources";
@@ -228,7 +274,7 @@ export default function Header() {
                     aria-haspopup={hasMega ? "true" : undefined}
                     aria-expanded={hasMega ? openMega === item.label && escClosed !== item.label : undefined}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="nav-link min-h-11 px-1.5 min-[1500px]:px-2.5 py-2 rounded-md text-[12.5px] min-[1500px]:text-[13.5px] font-semibold whitespace-nowrap hover:text-[#b98a2f] inline-flex items-center gap-0.5 transition-colors"
+                    className="nav-link min-h-11 px-1 xl:px-2 py-2 rounded-md text-[13px] xl:text-sm font-semibold whitespace-nowrap hover:text-[#b98a2f] inline-flex items-center gap-0.5 transition-colors"
                   >
                     {item.label}
                     {hasMega && (
@@ -241,7 +287,7 @@ export default function Header() {
                   {cat && img && (
                     <div
                       className={`mega absolute top-full pt-3 z-50 ${escClosed === item.label ? "mega-closed" : ""}`}
-                      style={{ left: "max(0.75rem, calc(50% - 29rem))", width: "min(58rem, calc(100vw - 1.5rem))" }}
+                      style={{ left: "max(0px, calc(50% - 29rem))", width: "min(58rem, 100%)" }}
                     >
                       <div className="rounded-2xl border border-[#e5ddcb] bg-white shadow-2xl overflow-hidden grid grid-cols-[15rem_1fr_14rem]">
                         <Link href={`/${cat.slug}/`} className="group relative block min-h-64 overflow-hidden" aria-label={`View all ${cat.name}`}>
@@ -311,7 +357,7 @@ export default function Header() {
                   {isResources && (
                     <div
                       className={`mega absolute top-full pt-3 z-50 ${escClosed === item.label ? "mega-closed" : ""}`}
-                      style={{ left: "max(0.75rem, calc(50% - 21rem))", width: "min(42rem, calc(100vw - 1.5rem))" }}
+                      style={{ left: "max(0px, calc(50% - 21rem))", width: "min(42rem, 100%)" }}
                     >
                       <div className="rounded-2xl border border-[#e5ddcb] bg-white shadow-2xl p-5">
                         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b98a2f]">Resources and tools</p>
@@ -337,51 +383,6 @@ export default function Header() {
               );
             })}
           </nav>
-
-          <div className="ml-auto flex items-center gap-2 shrink-0">
-            <label className="sr-only" htmlFor="country-select">Country edition</label>
-            <select
-              id="country-select"
-              value={country}
-              onChange={(e) => pickCountry(e.target.value)}
-              className="hidden min-[1680px]:block text-sm font-medium border border-[#e5ddcb] rounded-lg px-2 py-2 bg-white hover:border-[#b98a2f] transition-colors cursor-pointer"
-            >
-              <option value="">Global edition</option>
-              {countries.map((c) => (
-                <option key={c.slug} value={c.slug}>{c.name}</option>
-              ))}
-            </select>
-            <button
-              ref={searchBtnRef}
-              type="button"
-              aria-label={searchOpen ? "Close search" : "Open search"}
-              aria-expanded={searchOpen}
-              aria-controls="site-search-panel"
-              onClick={() => { setSearchOpen((v) => !v); setDrawerOpen(false); }}
-              className="grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] hover:text-[#b98a2f] transition-colors"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-            </button>
-            <Link href="/newsletter/" className="btn-primary btn-sm hidden min-[1536px]:inline-flex">
-              Subscribe
-            </Link>
-            <button
-              ref={burgerRef}
-              type="button"
-              className="min-[1280px]:hidden grid place-items-center w-11 h-11 shrink-0 rounded-lg border border-[#e5ddcb] bg-white/70 hover:border-[#b98a2f] transition-colors"
-              aria-expanded={drawerOpen}
-              aria-controls="mobile-nav"
-              aria-label={drawerOpen ? "Close menu" : "Open menu"}
-              onClick={() => { setDrawerOpen((v) => !v); setSearchOpen(false); }}
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                {drawerOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-              </svg>
-            </button>
-          </div>
 
           {/* Reading progress */}
           <div
@@ -447,7 +448,7 @@ export default function Header() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="drawer-panel min-[1280px]:hidden border-t border-[#e5ddcb] bg-white max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
+            className="drawer-panel lg:hidden border-t border-[#e5ddcb] bg-white max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
           >
             <div className="header-wrap py-4">
               <form action="/search/" method="get" role="search" className="flex gap-2 mb-4">

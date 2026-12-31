@@ -7,10 +7,9 @@ import { categoryBySlug } from "@/data/taxonomy";
 import { countries } from "@/data/countries";
 import { pageMeta, jsonLd, breadcrumbLd } from "@/lib/seo";
 import { ArticleCard, Breadcrumbs } from "@/components/Cards";
-import NewsletterForm from "@/components/NewsletterForm";
 import Reveal from "@/components/Reveal";
 import { brand } from "@/config/brand";
-import { categoryImages, guideImageForIndex, heroImage, sectionImages } from "@/data/images";
+import { articleImageFor, categoryImages, heroImage, sectionImages } from "@/data/images";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +26,7 @@ export default async function GuidePage({ params }: Props) {
   const all = allArticles(); const idx = all.findIndex((x) => x.slug === slug);
   const prev = all[idx - 1]; const next = all[idx + 1];
   const related = byCategory(a.categorySlug).filter((x) => x.slug !== slug).slice(0, 3);
-  const heroImg = a.image ?? guideImageForIndex(idx);
+  const heroImg = articleImageFor(a);
   const catImg = (cat && categoryImages[cat.slug]) || heroImage;
   const countryHub = countries.find((c) => c.name === a.country);
   const shareUrl = encodeURIComponent(`${brand.url}/guides/${a.slug}/`);
@@ -116,11 +115,11 @@ export default async function GuidePage({ params }: Props) {
         <span className="relative block aspect-[16/9] w-full">
           <Image src={heroImg.src} alt={heroImg.alt} fill sizes="(max-width: 1024px) 100vw, 896px" priority className="kenburns object-cover" />
         </span>
-        <span className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d1b2a]/80 to-transparent" aria-hidden="true" />
+        <span className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0d1b2a]/95 via-[#0d1b2a]/60 to-transparent" aria-hidden="true" />
         <figcaption className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center gap-2 p-5 text-sm text-white">
-          <span className="chip rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">{a.country}</span>
-          {cat && <span className="chip rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">{cat.name}</span>}
-          <span className="hidden min-w-0 truncate text-[#c8d6e4] sm:block">{heroImg.alt}</span>
+          <span className="chip rounded-full bg-[#0d1b2a]/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur">{a.country}</span>
+          {cat && <span className="chip rounded-full bg-[#0d1b2a]/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur">{cat.name}</span>}
+          <span className="hidden min-w-0 truncate font-medium text-white sm:block">{heroImg.alt}</span>
         </figcaption>
       </figure>
 
@@ -306,7 +305,7 @@ export default async function GuidePage({ params }: Props) {
             {prev ? (
               <Link href={`/guides/${prev.slug}/`} className="group overflow-hidden rounded-2xl border border-[#e5ddcb] bg-white transition hover:-translate-y-0.5 hover:border-[#b98a2f] hover:shadow-lg">
                 <span className="relative block aspect-[21/9] w-full overflow-hidden">
-                  <Image src={(prev.image ?? guideImageForIndex(idx - 1)).src} alt={(prev.image ?? guideImageForIndex(idx - 1)).alt} fill sizes="(max-width: 640px) 100vw, 360px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={articleImageFor(prev).src} alt={articleImageFor(prev).alt} fill sizes="(max-width: 640px) 100vw, 360px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
                 </span>
                 <span className="block p-4">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#b98a2f]">← Previous guide · {prev.country}</span>
@@ -319,7 +318,7 @@ export default async function GuidePage({ params }: Props) {
             {next && (
               <Link href={`/guides/${next.slug}/`} className="group overflow-hidden rounded-2xl border border-[#e5ddcb] bg-white text-right transition hover:-translate-y-0.5 hover:border-[#b98a2f] hover:shadow-lg">
                 <span className="relative block aspect-[21/9] w-full overflow-hidden">
-                  <Image src={(next.image ?? guideImageForIndex(idx + 1)).src} alt={(next.image ?? guideImageForIndex(idx + 1)).alt} fill sizes="(max-width: 640px) 100vw, 360px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={articleImageFor(next).src} alt={articleImageFor(next).alt} fill sizes="(max-width: 640px) 100vw, 360px" loading="lazy" className="img-zoom object-cover transition-transform duration-700 group-hover:scale-105" />
                 </span>
                 <span className="block p-4">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#b98a2f]">Next guide · {next.country} →</span>
@@ -347,7 +346,7 @@ export default async function GuidePage({ params }: Props) {
             <div className="relative z-10">
               <p className="font-display text-lg font-bold">Weekly briefing</p>
               <p className="mb-4 mt-1 text-sm text-[#c8d6e4]">Country-labelled guides, no hype.</p>
-              <NewsletterForm compact />
+              <Link href="#newsletter" className="btn-primary btn-sm inline-flex">Subscribe free</Link>
             </div>
           </div>
           <div className="rounded-2xl border border-[#e5ddcb] bg-[#f7f2e9] p-5 text-sm">
@@ -366,30 +365,13 @@ export default async function GuidePage({ params }: Props) {
         </aside>
       </div>
 
-      <Reveal className="mt-16">
-        <div className="relative overflow-hidden rounded-3xl text-white">
-          <Image src={sectionImages.newsletter.src} alt={sectionImages.newsletter.alt} fill sizes="(max-width: 1280px) 100vw, 1280px" loading="lazy" className="object-cover" />
-          <span className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/80 to-[#0d1b2a]/35" aria-hidden="true" />
-          <div className="relative z-10 grid gap-8 p-6 sm:p-8 md:p-10 lg:grid-cols-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9b45b]">Weekly briefing</p>
-              <h2 className="font-display mt-2 text-3xl font-bold">Guides like this, labelled for your country</h2>
-              <p className="mt-3 max-w-md leading-relaxed text-[#c8d6e4]">One email a week. Consent-based, unsubscribe in one click, and we never sell subscriber data.</p>
-            </div>
-            <div className="rounded-2xl bg-white p-5 text-[#0d1b2a] shadow-2xl">
-              <NewsletterForm compact />
-            </div>
-          </div>
-        </div>
-      </Reveal>
-
       {related.length > 0 && (
         <Reveal className="mt-16">
           <section>
             <h2 className="font-display mb-6 text-3xl font-bold">Related guides</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {related.map((r, i) => (
-                <ArticleCard key={r.slug} a={r} imageIndex={idx + 1 + i} />
+              {related.map((r) => (
+                <ArticleCard key={r.slug} a={r} />
               ))}
             </div>
           </section>

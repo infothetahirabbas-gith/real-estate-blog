@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Article } from "@/data/articles";
 import { categoryBySlug, type Category } from "@/data/taxonomy";
 import type { Country } from "@/data/countries";
-import { categoryImages, countryImages, guideImageForIndex, heroImage } from "@/data/images";
+import { articleImageFor, categoryImages, countryImages, heroImage } from "@/data/images";
 
 /** Deterministic guide-pool index from a slug, so a guide keeps its image everywhere. */
 export function guideIndexForSlug(slug: string): number {
@@ -52,7 +52,8 @@ export function ArticleCard({
   large?: boolean;
 }) {
   const cat = categoryBySlug(a.categorySlug);
-  const img = a.image ?? guideImageForIndex(imageIndex ?? guideIndexForSlug(a.slug));
+  void imageIndex; // positional pool images mismatched topics; mapping is per-article now
+  const img = articleImageFor(a);
   return (
     <article className="card card-hover group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e5ddcb] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(13,27,42,0.35)]">
       <Link href={`/guides/${a.slug}/`} className="relative block shrink-0 overflow-hidden" aria-label={a.title}>

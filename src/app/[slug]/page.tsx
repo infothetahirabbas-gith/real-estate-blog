@@ -269,7 +269,7 @@ export default async function SlugPage({ params }: Props) {
               <div className="relative z-10">
                 <h2 className="font-display text-xl font-bold">{country.short} weekly briefing</h2>
                 <p className="mb-4 mt-2 text-sm text-[#c8d6e4]">Country-labelled guides and news context, once a week.</p>
-                <NewsletterForm compact />
+                <Link href="#newsletter" className="btn-primary btn-sm inline-flex">Subscribe free</Link>
               </div>
             </div>
           </aside>

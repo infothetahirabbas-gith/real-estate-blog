@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { brand } from "@/config/brand";
 import { categories } from "@/data/taxonomy";
 import { countries } from "@/data/countries";
@@ -109,8 +110,13 @@ export function BackToTop() {
 }
 
 export default function Footer() {
+  const pathname = usePathname() || "/";
+  // The one newsletter form on the site lives here. The /newsletter/ page
+  // carries its own form, so the footer band is suppressed there to keep
+  // exactly one form per page.
+  const showNewsletter = pathname !== "/newsletter/";
   return (
-    <footer className="relative mt-20 overflow-hidden bg-[#0d1b2a] text-[#dbe4ee]">
+    <footer className="relative overflow-hidden bg-[#0d1b2a] text-[#dbe4ee]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-70"
@@ -120,8 +126,9 @@ export default function Footer() {
         }}
       />
       <div className="relative">
-        {/* Newsletter band */}
-        <div className="wrap pt-14">
+        {/* Newsletter band: the single newsletter form per page */}
+        {showNewsletter && (
+        <div id="newsletter" className="wrap scroll-mt-32 pt-14">
           <div className="grid gap-8 rounded-3xl border border-white/15 bg-white/5 p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d9b45b]">Weekly briefing</p>
@@ -146,6 +153,8 @@ export default function Footer() {
           </div>
         </div>
 
+        )}
+
         {/* Link columns */}
         <div className="wrap py-14 grid gap-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.5fr_repeat(7,1fr)]">
           <div className="sm:col-span-2 md:col-span-3 xl:col-span-1">
@@ -165,11 +174,7 @@ export default function Footer() {
                 ))}
               </ul>
             )}
-            {brand.isWorkingName && (
-              <p className="mt-4 text-xs text-[#7d90a5]">
-                Working title. Final brand name to be confirmed by the publisher.
-              </p>
-            )}
+            <p className="mt-4 text-xs text-[#7d90a5]">{brand.name} covers the United States, United Kingdom, Canada and Australia, with every rule labelled by jurisdiction.</p>
           </div>
 
           {cols.map((col) => (

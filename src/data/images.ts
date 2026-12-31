@@ -60,6 +60,13 @@ export const sectionImages: Record<string, SiteImage> = {
   newsletter: { src: "/images/section-newsletter.webp", alt: "A metal mailbox for receiving letters and newsletters" },
 };
 
+/** The image that belongs to an article: its own thumbnail first, then its
+    category image. Never a positional guide-pool image, which mismatched
+    related-guide thumbnails to unrelated topics. */
+export function articleImageFor(a: { image?: SiteImage; categorySlug: string }): SiteImage {
+  return a.image ?? categoryImages[a.categorySlug] ?? heroImage;
+}
+
 /** Pick a guide image by index, wrapping safely for any integer. */
 export function guideImageForIndex(index: number): SiteImage {
   const count = guideImages.length;

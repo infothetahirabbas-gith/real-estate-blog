@@ -276,13 +276,12 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   padding: 0.45rem 1rem;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--ink);
+  color: inherit;
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease,
     transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-med) ease;
 }
 .chip:hover {
   border-color: var(--brass);
-  color: var(--brass-dark);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -392,7 +391,8 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .marquee, .ticker { overflow: hidden; }
 .marquee-track, .ticker-track {
   display: flex;
-  gap: 2.5rem;
+  gap: 0;
+  align-items: center;
   width: max-content;
   max-width: none;
   animation: marquee 42s linear infinite;
@@ -465,7 +465,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-height: 2rem;
   padding-block: 0.3rem;
   transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
@@ -505,11 +505,12 @@ p, li { overflow-wrap: break-word; }
 input, select, textarea { font-size: 1rem; min-height: 2.75rem; }
 input[type="checkbox"], input[type="radio"] { min-height: 0; width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
 .btn-primary, .btn-ghost, .btn-dark { min-height: 2.75rem; text-align: center; }
-.chip { min-height: 2.75rem; }
+.chip { min-height: 0; line-height: 1.25; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 .prose-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border-collapse: collapse; }
 .prose-body pre, .prose-body code { overflow-x: auto; max-width: 100%; }
-.header-wrap { max-width: 96rem; margin-inline: auto; padding-inline: clamp(0.75rem, 2.5vw, 2rem); }
+.header-wrap { max-width: var(--wrap-max); margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 768px) { .header-wrap { padding-inline: 1.5rem; } }
 @media (max-width: 480px) {
   .wrap, .wrap-narrow { padding-inline: 1rem; }
   .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
