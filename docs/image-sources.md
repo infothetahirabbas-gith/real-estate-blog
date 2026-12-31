@@ -91,3 +91,20 @@ cross-origin referer preflight, centre-cropped to 1200x750, WebP quality 82.
 | public/images/article-townhouse-vs-condo-ownership.webp | Red-brick townhouses with shared walls | https://www.pexels.com/photo/5847367/ | Pexels License. Downloaded from images.pexels.com. |
 | public/images/article-months-of-supply-housing-market.webp | For sale sign in front of a suburban house | https://www.pexels.com/photo/7937268/ | Pexels License. Downloaded from images.pexels.com. |
 | public/images/article-what-is-an-easement.webp | Wooden fence and gate across a grassy field | https://www.pexels.com/photo/17256772/ | Pexels License. Downloaded from images.pexels.com. |
+
+Day 2 daily articles, 31 Dec 2026. Downloaded from images.pexels.com with
+cross-origin referer preflight, centre-cropped to 1200x750, WebP quality 82.
+Appraiser image cropped with lower-centre focus to keep both subjects in frame.
+
+| File | Subject | Source page | License note |
+| --- | --- | --- | --- |
+| public/images/article-how-property-taxes-are-calculated.webp | Tax paperwork and phone calculator | https://www.pexels.com/photo/8962449/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-to-plan-a-kitchen-renovation.webp | Modern kitchen with island and pendant lights | https://www.pexels.com/photo/6283972/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-open-plan-kitchen-living-room-layout.webp | Open-plan apartment, sofa and kitchen island | https://www.pexels.com/photo/6782581/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-ai-is-used-in-real-estate.webp | Professional working on a laptop | https://www.pexels.com/photo/3756681/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-to-become-a-real-estate-appraiser.webp | Measuring a room floor during appraisal | https://www.pexels.com/photo/8978575/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-penthouse-vs-luxury-apartment.webp | Luxury penthouse living room at night | https://www.pexels.com/photo/7045915/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-outline-vs-full-planning-permission-england.webp | Apartment development under construction | https://www.pexels.com/photo/37520403/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-vacation-rental-income-works.webp | Holiday rental infinity pool at sunset | https://www.pexels.com/photo/221457/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-renters-insurance-explained.webp | Renters carrying moving boxes | https://www.pexels.com/photo/4506270/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-what-moves-mortgage-rates.webp | Reviewing a mortgage rates table | https://www.pexels.com/photo/8292895/ | Pexels License. Downloaded from images.pexels.com. |
