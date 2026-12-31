@@ -8,10 +8,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Leasehold and Freehold",
     country: "United Kingdom",
     excerpt: "What freehold and leasehold ownership mean in the United Kingdom, the costs and restrictions leaseholders should check, and why reform makes current advice essential.",
+    quickAnswer: "Locality: United Kingdom, mainly England and Wales in this form. No. Many flats are leasehold. The risks are short terms, rising charges and restrictive clauses, so read the lease and charges carefully.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Freehold Vs Leasehold United Kingdom at a glance",
+        paragraphs: ["Locality: United Kingdom, mainly England and Wales in this form. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Feature", "Freehold", "Leasehold"], rows: [
+            ["Ownership", "Land and building outright", "Right to occupy for the lease term"],
+            ["Charges", "No ground rent", "Ground rent and service charges may apply"],
+            ["Control", "Owner decides, within law", "Lease terms restrict alterations and use"],
+            ["Value over time", "No term expiry", "Short leases lose value and mortgageability"],
+          ] },
+      },
       {
         heading: "The Basic Difference",
         paragraphs: [
@@ -41,6 +52,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Is leasehold always bad?", answer: "No. Many flats are leasehold. The risks are short terms, rising charges and restrictive clauses, so read the lease and charges carefully." },
+      { question: "Why does lease length matter?", answer: "As the term shortens, value and mortgage options can fall, and extending the lease costs money." },
+      { question: "Which locality does this guide cover?", answer: "United Kingdom, mainly England and Wales in this form. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Confirm tenure and, for leasehold, the unexpired lease term",
       "Review ground rent, review clauses, and service charge history",
@@ -59,10 +76,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Land Transfer Tax",
     country: "Canada",
     excerpt: "How land transfer tax generally works in Canada, why it varies by province and city, and what first-time buyers should check. No rates are quoted because they change.",
+    quickAnswer: "Locality: Canada, provincial tax with a municipal layer in Toronto. No. It is provincial, Toronto adds a municipal layer, and rebates depend on buyer status and price.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Land Transfer Tax Canada General Guide at a glance",
+        paragraphs: ["Locality: Canada, provincial tax with a municipal layer in Toronto. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Layer", "Who charges it", "Check"], rows: [
+            ["Provincial tax", "Province where the property sits", "Rates and brackets by province"],
+            ["Municipal tax", "Toronto adds a city land transfer tax", "Whether the property is inside Toronto"],
+            ["Rebates", "First-time buyer relief where offered", "Eligibility definitions are strict"],
+            ["New builds", "Sales tax may also apply", "Combined tax picture before offering"],
+          ] },
+      },
       {
         heading: "What Land Transfer Tax Is",
         paragraphs: [
@@ -92,6 +120,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Do all Canadian buyers pay the same land transfer tax?", answer: "No. It is provincial, Toronto adds a municipal layer, and rebates depend on buyer status and price." },
+      { question: "Are rates quoted in this guide?", answer: "No, because they change. Check the official provincial source for current rates before you budget." },
+      { question: "Which locality does this guide cover?", answer: "Canada, provincial tax with a municipal layer in Toronto. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Confirm provincial and any municipal transfer tax for the property location",
       "Ask your lawyer or notary for a written closing-cost estimate early",
@@ -111,10 +145,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Stamp Duty",
     country: "Australia",
     excerpt: "How transfer duty, commonly called stamp duty, generally works in Australia, why states and territories set their own rules, and what concessions to check.",
+    quickAnswer: "Locality: Australia, state and territory duty. No. It is state and territory law, with different scales, concessions and thresholds.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Stamp Duty Australia General Guide at a glance",
+        paragraphs: ["Locality: Australia, state and territory duty. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Check", "Why it varies", "Where to confirm"], rows: [
+            ["State or territory", "Each sets its own duty scales", "State revenue office"],
+            ["Buyer type", "First home, investor or foreign buyer rules differ", "Concession eligibility in writing"],
+            ["Property type", "Established, new build or off-plan treatment", "Dutiable value rules"],
+            ["Timing", "When duty is payable in the transaction", "Contract and settlement dates"],
+          ] },
+      },
       {
         heading: "What Stamp Duty Is",
         paragraphs: [
@@ -144,6 +189,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Is stamp duty the same across Australia?", answer: "No. It is state and territory law, with different scales, concessions and thresholds." },
+      { question: "Can first home buyers avoid stamp duty?", answer: "Some states offer exemptions or concessions under price limits. Eligibility is strict, so confirm before signing." },
+      { question: "Which locality does this guide cover?", answer: "Australia, state and territory duty. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Check the official revenue office duty scale for the property location",
       "Confirm payment timing and diarise the deadline at signing",
@@ -163,10 +214,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Renovation Costs",
     country: "Global",
     excerpt: "How to build a realistic renovation budget, choose where to spend, allow for surprises, and keep a project under control from quote to completion.",
+    quickAnswer: "Locality: Global, labour and permit costs are local. It depends on age and condition of the building. Older homes hide more, so carry a larger, separate contingency and release it only for genuine surprises.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Renovation Budget Planning at a glance",
+        paragraphs: ["Locality: Global, labour and permit costs are local. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Budget line", "Include", "Control"], rows: [
+            ["Works", "Labour, materials and fixtures", "Written quotes with scope"],
+            ["Contingency", "Allowance for hidden conditions", "Keep it separate, spend by approval"],
+            ["Permits and fees", "Approvals, inspections and professional fees", "Confirm before work starts"],
+            ["Living costs", "Temporary housing or phased living", "Price the disruption honestly"],
+          ] },
+      },
       {
         heading: "Define the Scope Before Pricing",
         paragraphs: [
@@ -196,6 +258,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "How big should a renovation contingency be?", answer: "It depends on age and condition of the building. Older homes hide more, so carry a larger, separate contingency and release it only for genuine surprises." },
+      { question: "What causes most budget overruns?", answer: "Scope changes after work starts, hidden conditions and choosing finishes late. Lock scope and selections early." },
+      { question: "Which locality does this guide cover?", answer: "Global, labour and permit costs are local. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Write a room-by-room scope and rank must-haves against nice-to-haves",
       "Get itemised written quotes and compare inclusions, not totals alone",
@@ -215,10 +283,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Interior Design",
     country: "Global",
     excerpt: "Practical design principles for making a small home feel larger and work harder, from layout and lighting to storage and furniture scale.",
+    quickAnswer: "Locality: Global. Clear the floor and the sightlines: remove oversized furniture, add closed storage and let windows work.",
     readingMinutes: 4,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Small Space Home Design at a glance",
+        paragraphs: ["Locality: Global. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Principle", "Move", "Effect"], rows: [
+            ["Layout", "One clear circulation path", "Rooms feel larger and work better"],
+            ["Storage", "Built-in, full-height where possible", "Clutter leaves the floor"],
+            ["Light", "Sheer window coverings and pale surfaces", "Daylight reaches deeper"],
+            ["Furniture scale", "Fewer, right-sized pieces", "Negative space reads as room"],
+          ] },
+      },
       {
         heading: "Layout First: Zones and Flow",
         paragraphs: [
@@ -248,6 +327,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "What is the fastest small-space improvement?", answer: "Clear the floor and the sightlines: remove oversized furniture, add closed storage and let windows work." },
+      { question: "Do mirrors really help small rooms?", answer: "Placed opposite light or a view, yes. A mirror facing a blank wall adds little." },
+      { question: "Which locality does this guide cover?", answer: "Global. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Sketch a measured floor plan before buying any furniture",
       "Define activity zones with rugs, lighting, and furniture placement",
@@ -266,10 +351,21 @@ export const articlesPart2: Article[] = [
     subcategory: "PropTech",
     country: "Global",
     excerpt: "How virtual tours, 3D walkthroughs, and video viewings help buyers and sellers, what they cannot show, and how to use them wisely.",
+    quickAnswer: "Locality: Global, disclosure and agency rules are local. It is risky. Tours hide noise, smell, light at other hours and defects. Use them to shortlist, then verify in person or through a trusted representative.",
     readingMinutes: 4,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Virtual Tours In Real Estate at a glance",
+        paragraphs: ["Locality: Global, disclosure and agency rules are local. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Use", "Strength", "Limit"], rows: [
+            ["Shortlisting", "See layout before travelling", "Wide-angle lenses flatter size"],
+            ["Remote buyers", "Narrow choices from another city", "Smell, noise and street feel are missing"],
+            ["New builds", "Visualise unfinished space", "Renders are not the finished product"],
+            ["Records", "Revisit rooms after viewing", "Tour date may predate changes"],
+          ] },
+      },
       {
         heading: "What Virtual Tours Offer",
         paragraphs: [
@@ -299,6 +395,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Can I buy from a virtual tour alone?", answer: "It is risky. Tours hide noise, smell, light at other hours and defects. Use them to shortlist, then verify in person or through a trusted representative." },
+      { question: "Why do rooms look bigger in virtual tours?", answer: "Wide-angle lenses and cleared staging stretch space. Check floor plan dimensions against the tour." },
+      { question: "Which locality does this guide cover?", answer: "Global, disclosure and agency rules are local. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Pair the virtual tour with a measured floor plan",
       "Note what the camera avoided and ask direct questions",
@@ -318,10 +420,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Licensing",
     country: "Global",
     excerpt: "How real estate licensing generally works, why requirements vary by jurisdiction, and what new agents should expect in their first years.",
+    quickAnswer: "Locality: Global, licensing is state, provincial or national depending on country. Licensing timelines vary by jurisdiction, and building a client base takes longer than passing the exam. Budget for a slow first year.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Becoming A Real Estate Agent at a glance",
+        paragraphs: ["Locality: Global, licensing is state, provincial or national depending on country. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Step", "What it involves", "Note"], rows: [
+            ["Licensing", "Course, exam and background checks where required", "Rules are jurisdiction specific"],
+            ["Brokerage", "Join a firm and learn its systems", "Commission splits and fees vary"],
+            ["First clients", "Sphere, open houses and local knowledge", "Income is usually commission based"],
+            ["Compliance", "Contracts, disclosure and fair housing law", "Errors carry legal risk"],
+          ] },
+      },
       {
         heading: "Licensing Varies by Jurisdiction",
         paragraphs: [
@@ -351,6 +464,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "How long does it take to become an agent?", answer: "Licensing timelines vary by jurisdiction, and building a client base takes longer than passing the exam. Budget for a slow first year." },
+      { question: "Is agent income salaried?", answer: "Usually not. Most agents earn commission, so income is irregular, especially at the start." },
+      { question: "Which locality does this guide cover?", answer: "Global, licensing is state, provincial or national depending on country. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Confirm licensing, exam, and background requirements with your regulator",
       "Budget initial and ongoing licence, association, and business costs",
@@ -370,10 +489,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Luxury Property Markets",
     country: "Global",
     excerpt: "What makes luxury property different as an investment, from liquidity and running costs to privacy, management, and exit planning.",
+    quickAnswer: "Locality: Global, tax and ownership rules are local. No property is guaranteed. Luxury homes carry high running costs and thinner resale markets, so treat lifestyle value and investment return separately.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Luxury Property Investment Considerations at a glance",
+        paragraphs: ["Locality: Global, tax and ownership rules are local. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Factor", "Why it matters", "Check"], rows: [
+            ["Scarcity", "Uncopyable location or specification supports value", "Is the scarcity real or marketing"],
+            ["Running costs", "Staff, insurance, maintenance and taxes", "Annual carry as a share of price"],
+            ["Liquidity", "Smaller buyer pool, longer sale times", "Comparable sales depth"],
+            ["Provenance", "History and design pedigree", "Documentation, not stories"],
+          ] },
+      },
       {
         heading: "A Thinner, More Particular Market",
         paragraphs: [
@@ -403,6 +533,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Is luxury property a safe investment?", answer: "No property is guaranteed. Luxury homes carry high running costs and thinner resale markets, so treat lifestyle value and investment return separately." },
+      { question: "What defines luxury beyond price?", answer: "Scarcity, location, architecture, privacy, land and provenance. A high price alone does not create those qualities." },
+      { question: "Which locality does this guide cover?", answer: "Global, tax and ownership rules are local. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Test the price against the likely future buyer, not only your taste",
       "Budget full annual carrying costs, including specialist maintenance",
@@ -422,10 +558,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Development Feasibility",
     country: "Global",
     excerpt: "How developers test whether a project stacks up, covering site value, build costs, planning risk, finance, and sensitivity analysis.",
+    quickAnswer: "Locality: Global, planning and tax rules are local. A test of whether end value covers land, build, finance, fees and profit with room for risk. Illustrative figures must be labelled as assumptions.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Property Development Feasibility Basics at a glance",
+        paragraphs: ["Locality: Global, planning and tax rules are local. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Input", "Question", "Risk if wrong"], rows: [
+            ["Land cost", "What the site is worth with its constraints", "Overpaying kills the scheme first"],
+            ["Build cost", "Construction, professional fees and finance", "Underestimated costs erase margin"],
+            ["End value", "What finished units will sell or rent for", "Optimistic values flatter feasibility"],
+            ["Planning", "What can legally be built, at what density", "Refusal or delay changes every number"],
+          ] },
+      },
       {
         heading: "Start With the End Value",
         paragraphs: [
@@ -455,6 +602,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "What is a feasibility study in development?", answer: "A test of whether end value covers land, build, finance, fees and profit with room for risk. Illustrative figures must be labelled as assumptions." },
+      { question: "Which input matters most?", answer: "Planning certainty and land price. If density or use is refused, the rest of the maths collapses." },
+      { question: "Which locality does this guide cover?", answer: "Global, planning and tax rules are local. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Evidence end values from completed comparable sales",
       "Subtract land, build, fees, finance, contingency, and selling costs",
@@ -474,10 +627,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Short-Term Rental Regulations",
     country: "Global",
     excerpt: "Short-term rental rules are set locally and change often. Learn what to check, from permits and taxes to strata rules, insurance, and neighbours.",
+    quickAnswer: "Locality: Global, city and building rules decide. No. City zoning, registration, building rules and lease terms can each prohibit it. Check every layer for the exact address.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Short Term Rental Rules Check Local Law at a glance",
+        paragraphs: ["Locality: Global, city and building rules decide. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Layer", "Examples", "Check"], rows: [
+            ["City rules", "Registration, night caps and zoning", "Exact address, not just city name"],
+            ["Building rules", "Lease, condo or HOA restrictions", "Written permission where required"],
+            ["Tax", "Occupancy taxes and income tax", "Registration duties before first guest"],
+            ["Safety", "Alarms, exits and insurance", "Insurer must know the use"],
+          ] },
+      },
       {
         heading: "There Is No Single Rulebook",
         paragraphs: [
@@ -507,6 +671,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Can I run a short-term rental anywhere I own?", answer: "No. City zoning, registration, building rules and lease terms can each prohibit it. Check every layer for the exact address." },
+      { question: "Do platform rules replace local law?", answer: "No. Listing on a platform does not make a rental legal. Local law and building rules still apply." },
+      { question: "Which locality does this guide cover?", answer: "Global, city and building rules decide. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Check municipal permit, night-limit, and zoning rules for the address",
       "Review strata, lease, and mortgage restrictions on short stays",
@@ -526,10 +696,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Homeowners Insurance",
     country: "United States",
     excerpt: "What a standard homeowners policy in the United States generally covers, common exclusions such as flood, and how to choose limits and deductibles.",
+    quickAnswer: "Locality: United States, state regulation and disaster risk vary. Standard policies generally exclude flood. Separate flood cover may be needed, especially in mapped flood zones.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Homeowners Insurance Basics United States at a glance",
+        paragraphs: ["Locality: United States, state regulation and disaster risk vary. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Cover", "What it protects", "Gap to check"], rows: [
+            ["Dwelling", "Structure repair or rebuild", "Replacement cost versus market value"],
+            ["Personal property", "Belongings inside the home", "Limits for valuables"],
+            ["Liability", "Injury or damage to others", "Umbrella cover for higher limits"],
+            ["Loss of use", "Extra living costs after covered damage", "Time and amount limits"],
+          ] },
+      },
       {
         heading: "The Main Parts of a Policy",
         paragraphs: [
@@ -559,6 +740,12 @@ export const articlesPart2: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Does homeowners insurance cover flooding?", answer: "Standard policies generally exclude flood. Separate flood cover may be needed, especially in mapped flood zones." },
+      { question: "What deductible should I choose?", answer: "One you can pay from savings without hardship. Higher deductibles lower premiums but raise your cost per claim." },
+      { question: "Which locality does this guide cover?", answer: "United States, state regulation and disaster risk vary. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Insure for replacement cost, not market value or loan balance",
       "Check flood and earthquake exclusions and buy separate cover if needed",
@@ -578,10 +765,21 @@ export const articlesPart2: Article[] = [
     subcategory: "Industry News",
     country: "Global",
     excerpt: "How to read property headlines with a sceptical eye, spot vested interests and weak data, and build a reliable information routine.",
+    quickAnswer: "Locality: Global. Look for missing geography, date, sample size and property type. If those are absent, the headline is marketing, not evidence.",
     readingMinutes: 4,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "How To Follow Property News Critically at a glance",
+        paragraphs: ["Locality: Global. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Signal", "Safer reading", "Action"], rows: [
+            ["Headline average", "Check geography, period and property type", "Read the source release, not only coverage"],
+            ["Forecast", "A scenario with assumptions", "Ask what would make it wrong"],
+            ["Record price story", "One sale, not a market", "Look for volume and median data"],
+            ["Expert quote", "Opinion, possibly with an interest", "Check who benefits from the claim"],
+          ] },
+      },
       {
         heading: "Headlines Compress, Data Qualifies",
         paragraphs: [
@@ -610,6 +808,12 @@ export const articlesPart2: Article[] = [
           "Keep notes on the indicators that matter to your decision, such as local inventory, sales volumes, rents, and mortgage rates, and revisit your assumptions when they genuinely change. Property decisions are long-term and expensive to reverse, so the goal of following the news is better judgement, not faster reactions.",
         ],
       },
+    ],
+    faqs: [
+      { question: "How do I spot a misleading property headline?", answer: "Look for missing geography, date, sample size and property type. If those are absent, the headline is marketing, not evidence." },
+      { question: "Should I time a purchase from news forecasts?", answer: "Forecasts are scenarios, not promises. Base decisions on affordability, local supply and your time horizon." },
+      { question: "Which locality does this guide cover?", answer: "Global. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
     ],
     checklist: [
       "Read the figure, period, geography, and data type behind headlines",

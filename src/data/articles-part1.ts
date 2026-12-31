@@ -8,11 +8,22 @@ export const articlesPart1: Article[] = [
     subcategory: "First-Time Home Buyers",
     country: "United States",
     excerpt: "A step-by-step educational overview of buying a first home in the United States, from budgeting and pre-approval to closing day.",
+    quickAnswer: "Locality: United States. Pre-approval means a lender reviewed your income, assets, debts and credit. Pre-qualification is usually a lighter estimate and carries less weight with sellers.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     featured: true,
     sections: [
+      {
+        heading: "First Time Home Buyer Process United States at a glance",
+        paragraphs: ["Locality: United States. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Stage", "What happens", "Watch out for"], rows: [
+            ["Budget", "Monthly payment plus taxes, insurance, utilities and maintenance", "Lender approval is not the same as comfortable affordability"],
+            ["Pre-approval", "Lender reviews income, assets, debts and credit", "Pre-qualification is weaker than pre-approval"],
+            ["Offer and inspection", "Price, earnest money, contingencies, then inspection", "Inspection deadlines in the contract"],
+            ["Closing", "Appraisal, underwriting, Closing Disclosure, deed recorded", "New debt or unexplained deposits can delay the loan"],
+          ] },
+      },
       {
         heading: "Start With a Budget You Can Sustain",
         paragraphs: [
@@ -42,6 +53,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "What is the difference between pre-approval and pre-qualification?", answer: "Pre-approval means a lender reviewed your income, assets, debts and credit. Pre-qualification is usually a lighter estimate and carries less weight with sellers." },
+      { question: "What costs sit beyond the down payment?", answer: "Closing costs such as lender fees, appraisal, title services and prepaid taxes and insurance, plus moving costs and an emergency reserve." },
+      { question: "Which locality does this guide cover?", answer: "United States. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Set a monthly budget that includes taxes, insurance, utilities, and maintenance",
       "Save for the down payment, closing costs, and an emergency reserve",
@@ -61,11 +78,22 @@ export const articlesPart1: Article[] = [
     subcategory: "Home Inspections",
     country: "Global",
     excerpt: "Understand what a home inspection covers, what it does not cover, and how to use the report when deciding whether to buy.",
+    quickAnswer: "Locality: Global, with local licensing and report rules varying by country and state. No. Inspectors examine visible systems and structure and usually do not open walls. Treat the report as risk information, not a guarantee.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     featured: true,
     sections: [
+      {
+        heading: "Home Inspection Checklist What Inspectors Look For at a glance",
+        paragraphs: ["Locality: Global, with local licensing and report rules varying by country and state. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Area", "Inspector checks", "Why it matters"], rows: [
+            ["Structure and roof", "Foundation, framing signs, roof covering and drainage", "Water and movement cause the costliest repairs"],
+            ["Systems", "Heating, cooling, plumbing and electrical visible condition", "Age and safety issues affect budget and insurability"],
+            ["Interior", "Walls, floors, windows, doors and ventilation", "Stains and sticking doors can signal deeper problems"],
+            ["Exterior and site", "Grading, gutters, decks and grading away from walls", "Poor drainage directs water at the foundation"],
+          ] },
+      },
       {
         heading: "What a Home Inspection Is",
         paragraphs: [
@@ -95,6 +123,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Does a home inspection guarantee the house is sound?", answer: "No. Inspectors examine visible systems and structure and usually do not open walls. Treat the report as risk information, not a guarantee." },
+      { question: "Should I attend the inspection?", answer: "Where practical, yes. Walking the property with the inspector helps you understand severity, maintenance items and questions for specialists." },
+      { question: "Which locality does this guide cover?", answer: "Global, with local licensing and report rules varying by country and state. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Confirm the inspector's qualifications, scope, and sample report before booking",
       "Ask which specialist tests are excluded, such as pests, radon, or sewer scope",
@@ -114,11 +148,22 @@ export const articlesPart1: Article[] = [
     subcategory: "First-Time Home Buyers",
     country: "Australia",
     excerpt: "How first home owner grants and related concessions generally work in Australia, why rules differ by state and territory, and where to check official eligibility.",
+    quickAnswer: "Locality: Australia, state and territory rules decide. No. Amounts, property rules and eligibility are set by states and territories, so check your state revenue office before relying on a figure.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     featured: true,
     sections: [
+      {
+        heading: "First Home Owner Grants Australia General Guide at a glance",
+        paragraphs: ["Locality: Australia, state and territory rules decide. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Check", "Question", "Where it is set"], rows: [
+            ["Grant eligibility", "Are you a first home owner under the state definition", "State or territory revenue office"],
+            ["Property type", "New build or established home, and price caps", "State programme rules"],
+            ["Other help", "Stamp duty concessions or shared schemes", "State and federal programmes separately"],
+            ["Timing", "When to apply and when payment is made", "Programme terms for your state"],
+          ] },
+      },
       {
         heading: "What These Schemes Are",
         paragraphs: [
@@ -148,6 +193,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Are first home owner grants the same across Australia?", answer: "No. Amounts, property rules and eligibility are set by states and territories, so check your state revenue office before relying on a figure." },
+      { question: "Does a grant remove stamp duty?", answer: "Not automatically. Grants and stamp duty concessions are separate measures with separate eligibility rules." },
+      { question: "Which locality does this guide cover?", answer: "Australia, state and territory rules decide. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Check the official state or territory revenue office rules for the property location",
       "Confirm whether the home counts as new under that jurisdiction's definition",
@@ -167,10 +218,21 @@ export const articlesPart1: Article[] = [
     subcategory: "Preparing a Home for Sale",
     country: "Global",
     excerpt: "How to prepare a property for market, from repairs and presentation to pricing evidence and disclosure, without overspending on renovations.",
+    quickAnswer: "Locality: Global, selling customs and disclosure duties vary by jurisdiction. Safety, water entry, roof and obvious defects. Buyers discount uncertainty, so documented fixes usually beat cosmetic upgrades.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Preparing A Home For Sale at a glance",
+        paragraphs: ["Locality: Global, selling customs and disclosure duties vary by jurisdiction. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Task", "Purpose", "Cost discipline"], rows: [
+            ["Repairs", "Fix visible defects buyers will price harshly", "Safety and water issues first"],
+            ["Declutter and clean", "Rooms read larger and better maintained", "Low cost, high visual return"],
+            ["Presentation", "Light, neutral styling and kerb appeal", "Avoid major renovation without evidence of return"],
+            ["Pricing evidence", "Comparable sales, not asking prices alone", "Overpricing costs time and momentum"],
+          ] },
+      },
       {
         heading: "Fix What Buyers and Inspectors Will Notice",
         paragraphs: [
@@ -200,6 +262,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Which repairs matter most before selling?", answer: "Safety, water entry, roof and obvious defects. Buyers discount uncertainty, so documented fixes usually beat cosmetic upgrades." },
+      { question: "Should I renovate the kitchen before selling?", answer: "Only where comparable sales show buyers pay for it in your market. Major renovation without that evidence often returns less than it costs." },
+      { question: "Which locality does this guide cover?", answer: "Global, selling customs and disclosure duties vary by jurisdiction. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Repair leaks, safety faults, and visible maintenance issues first",
       "Deep clean, declutter, and improve light and street presentation",
@@ -219,11 +287,22 @@ export const articlesPart1: Article[] = [
     subcategory: "Tenant Rights",
     country: "United Kingdom",
     excerpt: "A general educational overview of renting rights and responsibilities in the United Kingdom, and why the nation you rent in matters.",
+    quickAnswer: "Locality: United Kingdom, nation matters: England, Scotland, Wales and Northern Ireland differ. No. Housing law is devolved, so England, Scotland, Wales and Northern Ireland run different systems. Always check your nation first.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     featured: true,
     sections: [
+      {
+        heading: "Tenant Rights Basics United Kingdom at a glance",
+        paragraphs: ["Locality: United Kingdom, nation matters: England, Scotland, Wales and Northern Ireland differ. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Topic", "General position", "Check locally"], rows: [
+            ["Tenancy type", "Rights depend on nation and tenancy type", "Which nation and agreement you hold"],
+            ["Deposits", "Protection rules apply in much of the UK", "Scheme and deadline for your nation"],
+            ["Repairs", "Landlords carry core repair duties", "How to report and escalate repairs"],
+            ["Ending a tenancy", "Notice and court process rules apply", "Current rules, which have been changing"],
+          ] },
+      },
       {
         heading: "Rules Differ Across the UK",
         paragraphs: [
@@ -253,6 +332,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Are tenant rights the same across the United Kingdom?", answer: "No. Housing law is devolved, so England, Scotland, Wales and Northern Ireland run different systems. Always check your nation first." },
+      { question: "Can a landlord evict without notice?", answer: "Generally no. Notice and court process rules apply, and the exact route depends on your nation and tenancy type." },
+      { question: "Which locality does this guide cover?", answer: "United Kingdom, nation matters: England, Scotland, Wales and Northern Ireland differ. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Confirm which UK nation's housing law applies to your tenancy",
       "Keep the signed agreement, inventory, and all payment records",
@@ -271,11 +356,22 @@ export const articlesPart1: Article[] = [
     subcategory: "Real Estate ROI",
     country: "Global",
     excerpt: "How rental yield is calculated, why net yield matters more than gross yield, and the costs and risks a simple percentage can hide.",
+    quickAnswer: "Locality: Global, currency and tax treatment are local. Illustrative only: rent of 12,000 a year on a 300,000 purchase price is a 4 percent gross yield, before any costs. Net yield will be lower once costs are deducted.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     featured: true,
     sections: [
+      {
+        heading: "Rental Yield Explained at a glance",
+        paragraphs: ["Locality: Global, currency and tax treatment are local. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Measure", "Formula in words", "What it misses"], rows: [
+            ["Gross yield", "Annual rent divided by purchase price", "Every cost of owning and letting"],
+            ["Net yield", "Rent minus operating costs, divided by price", "Vacancy, major repairs and tax if not included"],
+            ["Cash flow", "Rent minus costs and mortgage payments", "Equity growth and capital value change"],
+            ["Total return", "Cash flow plus value change minus selling costs", "Risk and illiquidity of property"],
+          ] },
+      },
       {
         heading: "Gross Yield: The Simple Starting Point",
         paragraphs: [
@@ -305,6 +401,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "What is a worked example of gross yield?", answer: "Illustrative only: rent of 12,000 a year on a 300,000 purchase price is a 4 percent gross yield, before any costs. Net yield will be lower once costs are deducted." },
+      { question: "Is a higher yield always better?", answer: "No. Higher yield often signals higher risk, weaker tenant demand or higher costs. Compare net yield, vacancy and condition together." },
+      { question: "Which locality does this guide cover?", answer: "Global, currency and tax treatment are local. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Calculate gross yield from realistic market rent, not optimistic estimates",
       "List every operating cost, including vacancy and maintenance allowances",
@@ -324,10 +426,21 @@ export const articlesPart1: Article[] = [
     subcategory: "Mortgage Basics",
     country: "United States",
     excerpt: "What mortgage pre-approval means in the United States, how it differs from pre-qualification, and how to keep it valid while you house-hunt.",
+    quickAnswer: "Locality: United States. It is time limited and conditional. Check the expiry on your letter and refresh documents if your search runs long.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Mortgage Pre Approval United States at a glance",
+        paragraphs: ["Locality: United States. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Step", "Lender checks", "Your job"], rows: [
+            ["Application", "Income, assets, debts and credit", "Provide complete, consistent documents"],
+            ["Review", "Debt-to-income and reserves", "Explain large deposits with a paper trail"],
+            ["Letter", "Amount and conditions stated in writing", "Check expiry date before offering"],
+            ["Final approval", "Property appraisal and re-verification", "Avoid new debt before closing"],
+          ] },
+      },
       {
         heading: "Pre-Approval Versus Pre-Qualification",
         paragraphs: [
@@ -357,6 +470,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "How long does pre-approval last?", answer: "It is time limited and conditional. Check the expiry on your letter and refresh documents if your search runs long." },
+      { question: "Does pre-approval guarantee the loan?", answer: "No. The property must appraise and your circumstances are re-verified before final approval." },
+      { question: "Which locality does this guide cover?", answer: "United States. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Ask whether the letter is pre-qualification or documented pre-approval",
       "Gather income, tax, asset, and debt documents before applying",
@@ -376,11 +495,22 @@ export const articlesPart1: Article[] = [
     subcategory: "Mortgage Basics",
     country: "Canada",
     excerpt: "How mortgage qualification generally works in Canada, including affordability tests, down payment rules, and insured versus uninsured mortgages.",
+    quickAnswer: "Locality: Canada, federal qualification rules with provincial property law. To check you could still carry payments if rates rise. You qualify at a higher rate than the one you actually pay.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     featured: true,
     sections: [
+      {
+        heading: "Mortgage Qualification Canada General Guide at a glance",
+        paragraphs: ["Locality: Canada, federal qualification rules with provincial property law. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Check", "What it tests", "Note"], rows: [
+            ["Stress test", "Payments at a qualifying rate above your contract rate", "Federal rules for regulated lenders"],
+            ["Income and debts", "Debt service ratios", "Documented, stable income counts most"],
+            ["Down payment", "Source and minimum by price and property type", "Gift and borrowed funds have rules"],
+            ["Amortisation", "Repayment period limits by buyer type", "Rules differ for insured and uninsured loans"],
+          ] },
+      },
       {
         heading: "The Two Affordability Ratios",
         paragraphs: [
@@ -410,6 +540,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Why does Canada use a mortgage stress test?", answer: "To check you could still carry payments if rates rise. You qualify at a higher rate than the one you actually pay." },
+      { question: "Is qualification the same in every province?", answer: "Federal qualification rules are national for regulated lenders, while property and tenancy law are provincial." },
+      { question: "Which locality does this guide cover?", answer: "Canada, federal qualification rules with provincial property law. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Check current federal stress test and down payment rules on official sites",
       "Calculate housing and total debt ratios with realistic expenses",
@@ -429,10 +565,21 @@ export const articlesPart1: Article[] = [
     subcategory: "Landlord Management",
     country: "Global",
     excerpt: "How landlords can plan preventive maintenance, budget for major repairs, respond to tenants, and keep records that protect the property and the tenancy.",
+    quickAnswer: "Locality: Global, landlord duties are set by local tenancy law. Budget by system life, not guesswork: list roof, heating, appliances and finishes with expected life and cost, then reserve yearly. Illustrative reserves must be labelled as estimates, not quotes.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Landlord Maintenance Planning at a glance",
+        paragraphs: ["Locality: Global, landlord duties are set by local tenancy law. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["System", "Plan for", "Record"], rows: [
+            ["Roof and drainage", "Inspection and gutter clearing cycle", "Photos and invoices by date"],
+            ["Heating and plumbing", "Servicing and leak response", "Service certificates and tenant reports"],
+            ["Safety items", "Alarms and electrical checks where required", "Compliance dates in one calendar"],
+            ["Turnover", "Paint, flooring and appliance life", "Budget per unit per year"],
+          ] },
+      },
       {
         heading: "Preventive Maintenance Beats Emergency Repairs",
         paragraphs: [
@@ -462,6 +609,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "How much should a landlord budget for maintenance?", answer: "Budget by system life, not guesswork: list roof, heating, appliances and finishes with expected life and cost, then reserve yearly. Illustrative reserves must be labelled as estimates, not quotes." },
+      { question: "What records should landlords keep?", answer: "Inspection notes, tenant repair reports, invoices, certificates and compliance dates, stored per property." },
+      { question: "Which locality does this guide cover?", answer: "Global, landlord duties are set by local tenancy law. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Create a preventive maintenance calendar for every property",
       "Track age and condition of roof, heating, and other major components",
@@ -481,10 +634,21 @@ export const articlesPart1: Article[] = [
     subcategory: "Commercial Leasing",
     country: "Global",
     excerpt: "The key terms in a commercial lease, from rent structure and term length to fit-out, guarantees, and exit clauses, explained in plain language.",
+    quickAnswer: "Locality: Global, commercial lease law and practice vary by jurisdiction. Rent plus service charges, taxes passed through, insurance, utilities and repair duties. Compare leases on that total, not headline rent.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Commercial Leasing Basics at a glance",
+        paragraphs: ["Locality: Global, commercial lease law and practice vary by jurisdiction. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Clause", "What it decides", "Tenant check"], rows: [
+            ["Rent and increases", "Base rent, reviews and indexation", "Total occupancy cost, not rent alone"],
+            ["Term and break", "Length, renewal and exit rights", "Flexibility if the business changes"],
+            ["Repairs", "Who maintains structure and services", "Dilapidations exposure at exit"],
+            ["Use and assignment", "Permitted use and transfer rights", "Whether your business model fits the clause"],
+          ] },
+      },
       {
         heading: "How Commercial Leases Differ From Residential",
         paragraphs: [
@@ -514,6 +678,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "What is total occupancy cost in a commercial lease?", answer: "Rent plus service charges, taxes passed through, insurance, utilities and repair duties. Compare leases on that total, not headline rent." },
+      { question: "Why do break clauses matter?", answer: "They decide whether you can exit early. Conditions attached to a break can make it hard to use, so read them before signing." },
+      { question: "Which locality does this guide cover?", answer: "Global, commercial lease law and practice vary by jurisdiction. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Record agreed heads of terms before the lease is drafted",
       "Model total occupancy cost, including service charges and reviews",
@@ -533,10 +703,21 @@ export const articlesPart1: Article[] = [
     subcategory: "Condominiums",
     country: "Global",
     excerpt: "Compare condominiums and detached houses on cost, maintenance, control, financing, and lifestyle so you can choose with clear eyes.",
+    quickAnswer: "Locality: Global, condo and strata law varies by country and state or province. Not once association fees, special assessments and insurance are counted. Compare total monthly cost and likely assessments.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "Condo Vs House How To Choose at a glance",
+        paragraphs: ["Locality: Global, condo and strata law varies by country and state or province. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Factor", "Condo", "House"], rows: [
+            ["Maintenance", "Association handles exterior and shared areas", "Owner handles everything"],
+            ["Monthly fees", "Association fees on top of mortgage", "No association fee, but direct repair costs"],
+            ["Control", "Rules on pets, rentals and alterations", "More freedom, within local law"],
+            ["Space and land", "Less private outdoor space", "Garden, parking and expansion options"],
+          ] },
+      },
       {
         heading: "Ownership and Control",
         paragraphs: [
@@ -566,6 +747,12 @@ export const articlesPart1: Article[] = [
         ],
       },
     ],
+    faqs: [
+      { question: "Are condos always cheaper than houses?", answer: "Not once association fees, special assessments and insurance are counted. Compare total monthly cost and likely assessments." },
+      { question: "What should I check in condo documents?", answer: "Budget, reserve fund, rules, pending assessments and litigation, before you commit." },
+      { question: "Which locality does this guide cover?", answer: "Global, condo and strata law varies by country and state or province. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
+    ],
     checklist: [
       "Read association rules, budgets, and reserve information before buying a condo",
       "Compare total monthly cost including fees, taxes, insurance, and maintenance",
@@ -585,10 +772,21 @@ export const articlesPart1: Article[] = [
     subcategory: "Housing Market Reports",
     country: "Global",
     excerpt: "A guide to the main housing indicators, what averages and medians hide, and how to judge whether a market report deserves your trust.",
+    quickAnswer: "Locality: Global, always read the locality and date behind a headline. Because the mix of homes sold changed. More high-end sales lift the middle sale even if typical values are flat or falling.",
     readingMinutes: 5,
     publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-31",
     sections: [
+      {
+        heading: "How To Read Housing Market Reports at a glance",
+        paragraphs: ["Locality: Global, always read the locality and date behind a headline. The table below summarises the decision points in this guide. Figures, rates and rules change by jurisdiction, so confirm current detail with the official local source before acting."],
+        table: { headers: ["Figure", "What it really shows", "Trap"], rows: [
+            ["Median price", "Middle sale in the period", "Mix shift can move the median without prices rising"],
+            ["Months of supply", "Listings divided by sales pace", "National figures hide local markets"],
+            ["Days on market", "Speed of sales that completed", "Withdrawn listings are usually excluded"],
+            ["Price index", "Repeat or modelled price change", "Method and revision policy differ by provider"],
+          ] },
+      },
       {
         heading: "Know Which Indicator You Are Looking At",
         paragraphs: [
@@ -617,6 +815,12 @@ export const articlesPart1: Article[] = [
           "Be wary of precise forecasts presented without uncertainty, cherry-picked start dates, and headlines that turn a small monthly move into a boom or crash. Good analysis states its method, shows the underlying series, and separates what happened from what might happen. Use reports to inform decisions, not to time the market with false confidence.",
         ],
       },
+    ],
+    faqs: [
+      { question: "Why can median price rise while most homes fall in value?", answer: "Because the mix of homes sold changed. More high-end sales lift the middle sale even if typical values are flat or falling." },
+      { question: "What should I check first in a market report?", answer: "Geography, date range, property type and whether figures are sales, listings or asking prices." },
+      { question: "Which locality does this guide cover?", answer: "Global, always read the locality and date behind a headline. Rules from other jurisdictions are flagged, never blended." },
+      { question: "Where should I verify current figures and rules?", answer: "With the official local authority, regulator or a qualified local professional. This guide explains concepts and checks, and does not publish unverified rates or statistics." },
     ],
     checklist: [
       "Identify whether figures are asking prices, sale prices, or an index",

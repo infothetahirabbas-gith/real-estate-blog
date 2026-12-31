@@ -9,6 +9,7 @@ import { allArticles, byCategory, byCountry } from "@/lib/content";
 import { pageMeta, jsonLd, breadcrumbLd } from "@/lib/seo";
 import { ArticleCard, Breadcrumbs, CategoryCard, CountryCard, SectionHead, guideIndexForSlug } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
+import HubFaq from "@/components/HubFaq";
 import NewsletterForm from "@/components/NewsletterForm";
 import ContactForm from "@/components/ContactForm";
 import { categoryOverride } from "@/lib/db";
@@ -158,6 +159,13 @@ export default async function SlugPage({ params }: Props) {
             </section>
           </Reveal>
         </div>
+        <div className="wrap pb-12">
+          <HubFaq title={`${cat.name} questions`} faqs={[
+            { question: `What does the ${cat.name} hub cover?`, answer: intro },
+            { question: "Are rules labelled by country?", answer: "Yes. Where rules differ between the United States, United Kingdom, Canada and Australia, guides carry the jurisdiction in the title and text and are never blended." },
+            { question: "Are market statistics published here?", answer: "Only when sourced, dated and attributed. We do not publish invented prices, rates or rankings to fill a hub." },
+          ]} />
+        </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@type": "CollectionPage", name: cat.name, description: intro, url: `${brand.url}/${cat.slug}/` })} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: cat.name, path: `/${cat.slug}/` }]))} />
       </div>
@@ -283,6 +291,14 @@ export default async function SlugPage({ params }: Props) {
               ))}
             </div>
           </Reveal>
+        </div>
+        <div className="wrap pb-12">
+          <HubFaq title={`${country.name} real estate questions`} faqs={[
+            { question: `How is ${country.name} property law organised?`, answer: country.intro },
+            { question: `What terminology should I know in ${country.name}?`, answer: country.terminology.join("; ") + "." },
+            { question: "Are city prices published on this hub?", answer: "No. City and region hubs are orientation pages kept out of search indexes until unique local guides with sourced, dated data publish. We do not invent market statistics." },
+            { question: "What currency are examples in?", answer: country.currencyNote },
+          ]} />
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@type": "CollectionPage", name: `${country.name} Real Estate Hub`, description: country.intro, url: `${brand.url}/${country.slug}/` })} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: country.name, path: `/${country.slug}/` }]))} />

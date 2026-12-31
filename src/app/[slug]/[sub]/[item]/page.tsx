@@ -8,6 +8,7 @@ import { byCountry } from "@/lib/content";
 import { pageMeta, jsonLd, breadcrumbLd } from "@/lib/seo";
 import { ArticleCard, Breadcrumbs, CategoryCard, CountryCard, SectionHead, guideIndexForSlug } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
+import HubFaq from "@/components/HubFaq";
 import { brand } from "@/config/brand";
 import { countryImages, heroImage } from "@/data/images";
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return pageMeta("Not Found", "This page does not exist.", `/${slug}/${sub}/${item}/`, { noindex: true });
   return pageMeta(`${r.place.name} ${r.isCity ? "City" : r.country.regionLabel === "States and Territories" ? "State or Territory" : r.country.regionLabel.replace(/s$/, "")} Real Estate Guide Hub, ${r.country.name}`,
     `Buying, renting, mortgages, tax and property law orientation for ${r.place.name}, ${r.country.name}, with jurisdiction labels and local checks. No invented market statistics.`,
-    `/${slug}/${sub}/${item}/`);
+    `/${slug}/${sub}/${item}/`, { noindex: true });
 }
 export default async function PlacePage({ params }: Props) {
   const { slug, sub, item } = await params; const r = resolve(slug, sub, item);
@@ -135,6 +136,32 @@ export default async function PlacePage({ params }: Props) {
             </section>
           </Reveal>
         )}
+        <Reveal className="mt-14">
+          <section>
+            <SectionHead kicker="Jurisdiction layers" title={`Which rules are set where for ${place.name}`} />
+            <div className="overflow-x-auto rounded-2xl border border-[#e5ddcb] bg-white">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                <thead><tr className="bg-[#f7f2e9]">{["Layer", "Typically decides", "Your check"].map((h) => (<th key={h} scope="col" className="px-4 py-3 font-bold">{h}</th>))}</tr></thead>
+                <tbody>
+                  {[
+                    [`${country.name} national`, "Mortgage and consumer-protection framework, national taxes where they apply", "Use country-labelled guides for the national concept"],
+                    [`${place.region}`, "Much of the property tax, tenancy and transaction detail", `Confirm ${place.region} rules before signing anything`],
+                    [`${place.name} local`, "Planning, zoning, permits and short-term rental rules for the exact address", "Check the exact address, not only the city name"],
+                  ].map((row) => (
+                    <tr key={row[0]} className="border-t border-[#e5ddcb]">{row.map((cell, ci) => (<td key={ci} className="px-4 py-3 leading-relaxed text-[#24344a]">{cell}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-sm text-[#5b6b7a]">Locality: {place.name}, {place.region}, {country.name}. {country.currencyNote} This orientation hub is kept out of search indexes until a unique {place.name} guide with sourced local data publishes, so readers never land on a near-identical page from search.</p>
+            <HubFaq title={`${place.name} real estate questions`} faqs={[
+              { question: `Are ${place.name} property prices and rents published here?`, answer: `No. We publish no ${place.name} price or rent figure until it can be sourced, dated and attributed. Use the country guides for method, then verify local figures with official or primary local sources.` },
+              { question: `Which rules matter most in ${place.name}?`, answer: `${country.name} national rules for finance and consumer protection, ${place.region} rules for much of the tax, tenancy and transaction detail, and ${place.name} local planning and zoning for the exact address.` },
+              { question: `What terminology should I know in ${country.name}?`, answer: country.terminology.join("; ") + "." },
+              { question: "Where do I start reading?", answer: `Start with the ${country.name} hub and the key topics linked on this page, then run the numbers with our calculators before speaking to qualified local professionals.` },
+            ]} />
+          </section>
+        </Reveal>
         <Reveal className="mt-14">
           <section>
             <SectionHead kicker="Nearby hubs" title={`More ${r.isCity ? "cities" : country.regionLabel.toLowerCase()} in ${country.name}`} href={`/${country.slug}/${sub}/`} linkLabel="View all" />

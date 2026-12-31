@@ -8,6 +8,7 @@ import { byCategory } from "@/lib/content";
 import { pageMeta, jsonLd, breadcrumbLd } from "@/lib/seo";
 import { ArticleCard, Breadcrumbs, CategoryCard, SectionHead, guideIndexForSlug } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
+import HubFaq from "@/components/HubFaq";
 import { brand } from "@/config/brand";
 import { categoryImages, countryImages, heroImage } from "@/data/images";
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `/${slug}/${sub}/`, { noindex: !hasGuide });
   }
   const label = r.sub === "cities" ? "City Hubs" : `${r.country.regionLabel} Guides`;
-  return pageMeta(`${r.country.name} ${label}`, `${label} for ${r.country.name}: buying, renting, mortgages, tax and law, labelled by jurisdiction.`, `/${slug}/${sub}/`);
+  return pageMeta(`${r.country.name} ${label}`, `${label} for ${r.country.name}: buying, renting, mortgages, tax and law, labelled by jurisdiction.`, `/${slug}/${sub}/`, { noindex: true });
 }
 
 function HeroBand({
@@ -130,6 +131,13 @@ export default async function SubPage({ params }: Props) {
               ))}
             </div>
           </Reveal>
+          <Reveal>
+            <HubFaq title={`${r.country.name} ${label.toLowerCase()} questions`} faqs={[
+              { question: `Why are ${r.country.name} place hubs kept out of search indexes?`, answer: "Place hubs are orientation pages with a shared structure. Until a unique local guide with sourced, dated local data publishes for a place, its hub stays crawlable for readers but out of search indexes and the sitemap." },
+              { question: `Which jurisdiction decides property rules in ${r.country.name}?`, answer: r.country.intro },
+              { question: "Are local prices published on these hubs?", answer: "No. We do not publish invented market statistics. Figures appear only when they can be sourced, dated and attributed." },
+            ]} />
+          </Reveal>
           <Reveal className="mt-14">
             <SectionHead kicker="By topic" title={`Explore ${r.country.name} by topic`} href={`/${r.country.slug}/`} linkLabel={`${r.country.name} hub`} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -219,6 +227,13 @@ export default async function SubPage({ params }: Props) {
               <p className="rounded-2xl border border-[#e5ddcb] bg-[#f7f2e9] p-6 text-[#24344a]">Long-form guides for this subtopic are in editorial production. This hub is kept out of search indexes until a full guide publishes, so readers never land on a thin page from search.</p>
             )}
           </section>
+        </Reveal>
+        <Reveal>
+          <HubFaq title={`${r.s.name} questions`} faqs={[
+            { question: `What does this ${r.s.name} hub cover?`, answer: `${r.s.name} within ${r.cat.name}: the guides that answer the main questions, the checks to run before acting, and jurisdiction labels wherever rules differ between the United States, United Kingdom, Canada and Australia.` },
+            { question: "Are rules the same in every country covered?", answer: "No. Tax, tenancy, mortgage and transaction rules are jurisdiction specific. Guides are labelled by country, state or province and never blended." },
+            { question: "Where should I verify figures before acting?", answer: "With the official local authority or a qualified local professional. We do not publish unverified rates or market statistics." },
+          ]} />
         </Reveal>
         <Reveal className="mt-14">
           <section>
