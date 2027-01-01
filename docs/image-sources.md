@@ -108,3 +108,19 @@ Appraiser image cropped with lower-centre focus to keep both subjects in frame.
 | public/images/article-how-vacation-rental-income-works.webp | Holiday rental infinity pool at sunset | https://www.pexels.com/photo/221457/ | Pexels License. Downloaded from images.pexels.com. |
 | public/images/article-renters-insurance-explained.webp | Renters carrying moving boxes | https://www.pexels.com/photo/4506270/ | Pexels License. Downloaded from images.pexels.com. |
 | public/images/article-what-moves-mortgage-rates.webp | Reviewing a mortgage rates table | https://www.pexels.com/photo/8292895/ | Pexels License. Downloaded from images.pexels.com. |
+
+Day 3 daily articles, 1 Jan 2027. Downloaded from images.pexels.com with
+cross-origin referer preflight, centre-cropped to 1200x750, WebP quality 82.
+
+| File | Subject | Source page | License note |
+| --- | --- | --- | --- |
+| public/images/article-earnest-money-deposit-explained.webp | Signing an offer to purchase real estate document | https://www.pexels.com/photo/a-person-holding-a-ballpen-on-a-white-paper-8292787/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-to-price-your-house-for-sale.webp | House with red Home for Sale sign | https://www.pexels.com/photo/property-with-red-and-white-home-for-sale-signage-8469934/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-security-deposit-deductions-wear-and-tear.webp | Empty rental room with hardwood floors | https://www.pexels.com/photo/empty-modern-house-room-8146330/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-cash-on-cash-return-rental-property.webp | Investor holding model house with calculator | https://www.pexels.com/photo/a-person-holding-a-model-house-8732777/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-fixed-vs-adjustable-rate-mortgage.webp | Agent explaining mortgage options to clients | https://www.pexels.com/photo/real-estate-agent-discussing-in-front-of-his-client-8293744/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-much-do-property-managers-charge.webp | Property professional handing over house keys | https://www.pexels.com/photo/real-estate-agent-giving-the-keys-to-the-buyer-7642008/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-net-operating-income-explained.webp | Modern glass commercial office building | https://www.pexels.com/photo/modern-highrise-office-building-in-urban-skyline-33719771/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-duplex-vs-single-family-home.webp | Craftsman duplex with two porches and entrances | https://www.pexels.com/photo/charming-craftsman-duplex-in-akron-ohio-41329689/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-median-home-price-explained.webp | Row of suburban houses on a residential street | https://www.pexels.com/photo/family-suburbs-houses-15048771/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-title-insurance-explained.webp | Miniature wooden house and keys on contract documents | https://www.pexels.com/photo/wooden-house-moder-keys-and-contract-on-table-12955837/ | Pexels License. Downloaded from images.pexels.com. |
