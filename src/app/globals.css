@@ -507,7 +507,7 @@ input[type="checkbox"], input[type="radio"] { min-height: 0; width: 1.15rem; hei
 .btn-primary, .btn-ghost, .btn-dark { min-height: 2.75rem; text-align: center; }
 .chip { min-height: 0; line-height: 1.25; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-.prose-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border-collapse: collapse; }
+.prose-body table { max-width: 100%; border-collapse: collapse; }
 .prose-body pre, .prose-body code { overflow-x: auto; max-width: 100%; }
 .header-wrap { max-width: var(--wrap-max); margin-inline: auto; padding-inline: 1rem; }
 @media (min-width: 768px) { .header-wrap { padding-inline: 1.5rem; } }
