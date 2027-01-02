@@ -124,3 +124,20 @@ cross-origin referer preflight, centre-cropped to 1200x750, WebP quality 82.
 | public/images/article-duplex-vs-single-family-home.webp | Craftsman duplex with two porches and entrances | https://www.pexels.com/photo/charming-craftsman-duplex-in-akron-ohio-41329689/ | Pexels License. Downloaded from images.pexels.com. |
 | public/images/article-median-home-price-explained.webp | Row of suburban houses on a residential street | https://www.pexels.com/photo/family-suburbs-houses-15048771/ | Pexels License. Downloaded from images.pexels.com. |
 | public/images/article-title-insurance-explained.webp | Miniature wooden house and keys on contract documents | https://www.pexels.com/photo/wooden-house-moder-keys-and-contract-on-table-12955837/ | Pexels License. Downloaded from images.pexels.com. |
+
+Day 4 daily articles, 2 Jan 2027. Downloaded from images.pexels.com with
+cross-origin referer preflight, centre-cropped to 1200x750, WebP quality 82.
+Property manager image cropped with upper-middle focus to keep subjects in frame.
+
+| File | Subject | Source page | License note |
+| --- | --- | --- | --- |
+| public/images/article-how-to-appeal-property-tax-assessment.webp | Tax paperwork and calculator | https://www.pexels.com/photo/6863332/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-to-plan-a-bathroom-renovation.webp | Tiled bathroom with glass shower | https://www.pexels.com/photo/7018388/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-passive-house-design-explained.webp | Modern energy efficient house exterior | https://www.pexels.com/photo/9976121/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-automated-valuation-models-explained.webp | Reviewing value charts on laptop | https://www.pexels.com/photo/7693693/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-to-become-a-property-manager.webp | Professional showing a home to clients | https://www.pexels.com/photo/8482553/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-waterfront-home-buying-checklist.webp | House on a dock over calm water | https://www.pexels.com/photo/18924717/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-property-development-finance-works.webp | Tower crane over construction site | https://www.pexels.com/photo/16593777/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-to-manage-a-vacation-rental-remotely.webp | Made hotel style bed, white linens | https://www.pexels.com/photo/237393/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-flood-insurance-explained-united-states.webp | Aerial flooded residential neighbourhood | https://www.pexels.com/photo/6471946/ | Pexels License. Downloaded from images.pexels.com. |
+| public/images/article-how-housing-policy-affects-home-prices.webp | Dense high-rise residential buildings | https://www.pexels.com/photo/19648332/ | Pexels License. Downloaded from images.pexels.com. |
